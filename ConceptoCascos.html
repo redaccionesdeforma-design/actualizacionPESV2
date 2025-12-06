@@ -1,0 +1,460 @@
+<!DOCTYPE html>
+<html lang="es-CO">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Infografía: Concepto uso de casco en bicicletas</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;900&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            /* Palette */
+            --primary-orange: #da723f;
+            --primary-blue: #003189;
+            
+            /* UI Colors */
+            --text-dark: #1e293b;
+            --bg-orange-light: #FFF9F5;
+            --border-color: #fdeee7;
+        }
+        body {
+            font-family: 'Inter', sans-serif;
+            color: var(--text-dark);
+            background-color: var(--bg-orange-light);
+            scroll-behavior: smooth;
+        }
+        
+        .highlight-line {
+            height: 4px;
+            width: 80px;
+            background-color: var(--primary-blue);
+            margin: 0.5rem 0 0;
+        }
+        .highlight-line-center {
+            margin: 0.5rem auto 0;
+        }
+
+        .section-card {
+            background-color: white;
+            border-radius: 1.5rem;
+            border: 2px solid var(--border-color);
+            box-shadow: 0 10px 15px -3px rgb(0 0 0 / 0.05), 0 4px 6px -4px rgb(0 0 0 / 0.05);
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+        .section-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 20px 25px -5px rgba(218, 114, 63, 0.1), 0 8px 10px -6px rgba(218, 114, 63, 0.1);
+        }
+        
+        /* Modal */
+        .modal { transition: opacity 0.3s ease, transform 0.3s ease; }
+        .modal .modal-content { 
+            transition: transform 0.3s ease;
+            border: 3px solid var(--primary-orange);
+            box-shadow: 0 10px 25px -5px rgba(218, 114, 63, 0.3);
+        }
+        
+        @keyframes pulse {
+            0% { transform: scale(1); box-shadow: 0 0 0 0 rgba(0, 49, 137, 0.4); }
+            70% { transform: scale(1); box-shadow: 0 0 0 10px rgba(0, 49, 137, 0); }
+            100% { transform: scale(1); box-shadow: 0 0 0 0 rgba(0, 49, 137, 0); }
+        }
+        .info-button {
+           display: inline-flex;
+           background-color: #EBF8FF;
+           color: var(--primary-blue);
+           padding: 0.5rem 1rem;
+           border-radius: 9999px;
+           font-weight: 600;
+           font-size: 0.875rem;
+           align-items: center;
+           cursor: pointer;
+           border: 1px solid #BEE3F8;
+           transition: all 0.2s ease-in-out;
+           animation: pulse 2.5s infinite;
+           box-shadow: 0 4px 6px -1px rgb(0 0 0 / 0.1), 0 2px 4px -2px rgb(0 0 0 / 0.1);
+        }
+        .info-button:hover {
+            background-color: #dbeafe;
+            transform: scale(1.05);
+        }
+        .info-button span {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 24px;
+            height: 24px;
+            border-radius: 50%;
+            background-color: var(--primary-blue);
+            color: white;
+            font-size: 1.1rem;
+            font-weight: bold;
+            margin-right: 0.5rem;
+        }
+
+        /* --- ESTILOS FLIP CARD --- */
+        .flip-card {
+            background-color: transparent;
+            height: 280px; /* Altura ajustada para contenido */
+            perspective: 1000px;
+        }
+
+        .flip-card-inner {
+            position: relative;
+            width: 100%;
+            height: 100%;
+            text-align: center;
+            transition: transform 0.6s;
+            transform-style: preserve-3d;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+            border-radius: 1.5rem;
+        }
+
+        .flip-card:hover .flip-card-inner {
+            transform: rotateY(180deg);
+        }
+
+        .flip-card-front, .flip-card-back {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            -webkit-backface-visibility: hidden;
+            backface-visibility: hidden;
+            border-radius: 1.5rem;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            padding: 1.5rem;
+        }
+
+        .flip-card-front {
+            background-color: white;
+            color: var(--text-dark);
+            border: 2px solid var(--border-color);
+        }
+
+        .flip-card-back {
+            background-color: var(--primary-blue);
+            color: white;
+            transform: rotateY(180deg);
+            border: 2px solid var(--primary-blue);
+            text-align: left;
+        }
+        
+        .flip-card-back ul li {
+            margin-bottom: 0.5rem;
+        }
+    </style>
+</head>
+<body class="antialiased">
+
+    <!-- Botón flotante de Índice/Inicio -->
+    <a href="index.html" class="fixed top-4 left-4 z-50 p-3 rounded-xl shadow-xl font-bold transition-all duration-300 hover:scale-[1.03] active:scale-95 text-white flex items-center space-x-1 sm:space-x-2" style="background-color: var(--primary-blue); border: 2px solid white;">
+        <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" viewBox="0 0 20 20" fill="currentColor">
+            <path d="M10.707 2.293a1 1 0 00-1.414 0l-7 7a1 1 0 001.414 1.414L4 10.414V17a1 1 0 001 1h2a1 1 0 001-1v-2a1 1 0 011-1h2a1 1 0 011 1v2a1 1 0 001 1h2a1 1 0 001-1v-6.586l.293.293a1 1 0 001.414-1.414l-7-7z" />
+        </svg>
+        <span class="hidden sm:inline text-sm">Índice</span>
+    </a>
+    
+    <div class="bg-white shadow-sm" id="top">
+        <header class="text-center py-8">
+            <div class="container mx-auto px-4">
+                 <!-- Logo ANSV Estandarizado -->
+                 <img src="https://i.imgur.com/O4SoFPn.png" alt="Logo Seguridad Vial" class="h-32 md:h-36 w-auto object-contain mx-auto mb-4" onerror="this.onerror=null; this.src='https://placehold.co/100x80/003189/ffffff?text=ANSV';"/>
+                
+                <h1 class="text-3xl md:text-4xl font-black tracking-tight" style="color: var(--primary-blue);">
+                    Uso de casco y portabicicletas
+                </h1>
+                <p class="mt-2 text-lg md:text-xl font-bold text-slate-800">Concepto del Ministerio de Transporte</p>
+                <div class="highlight-line highlight-line-center" style="background-color: var(--primary-orange);"></div>
+                <p class="mt-4 text-sm font-semibold text-orange-800 bg-orange-100 rounded-full py-1.5 px-5 inline-block">Radicado No. 20253030549042 del 01 de abril de 2025</p>
+            </div>
+        </header>
+    </div>
+
+    <div class="container mx-auto p-4 sm:p-6 md:p-8 max-w-5xl">
+        <main class="space-y-10 mt-8">
+            
+            <div class="text-left mb-2">
+                <h2 class="text-3xl font-bold text-slate-900">Puntos clave del concepto</h2>
+                <div class="highlight-line"></div>
+                <p class="text-sm text-slate-400 mt-2 italic">(Pasa el cursor o toca las tarjetas para ver el detalle)</p>
+            </div>
+
+            <!-- SECCIÓN 1: PUNTOS CLAVE (FLIP CARDS) -->
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                
+                <!-- Tarjeta 1: ¿Casco Obligatorio? -->
+                <div class="flip-card">
+                    <div class="flip-card-inner">
+                        <div class="flip-card-front">
+                            <img src="https://i.imgur.com/Sb1KoYd.png" alt="Casco de ciclista" class="h-24 w-24 mb-4" onerror="this.onerror=null; this.src='https://placehold.co/96x96/orange/white?text=Casco';"/>
+                            <h2 class="text-xl font-bold" style="color: var(--primary-blue);">¿Casco obligatorio?</h2>
+                        </div>
+                        <div class="flip-card-back">
+                            <h3 class="font-bold text-lg mb-3 border-b border-white/30 pb-2">Regulación actual</h3>
+                            <ul class="text-sm space-y-2">
+                                <li class="flex items-start"><span class="mr-2 text-orange-300">▪</span><span>Alcaldías locales pueden hacerlo <strong>obligatorio</strong>.</span></li>
+                                <li class="flex items-start"><span class="mr-2 text-orange-300">▪</span><span>MinTransporte <strong>recomienda</strong> su uso siempre.</span></li>
+                                <li class="flex items-start"><span class="mr-2 text-red-300 font-bold">!</span><span>No usarlo donde es obligatorio causa <strong>inmovilización</strong>.</span></li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Tarjeta 2: Norma de Cascos -->
+                <div class="flip-card">
+                    <div class="flip-card-inner">
+                        <div class="flip-card-front">
+                            <img src="https://img.icons8.com/fluency/96/rules.png" alt="Normas técnicas" class="h-24 w-24 mb-4"/>
+                            <h2 class="text-xl font-bold" style="color: var(--primary-blue);">Norma de cascos</h2>
+                        </div>
+                        <div class="flip-card-back">
+                            <h3 class="font-bold text-lg mb-3 border-b border-white/30 pb-2">Estándares técnicos</h3>
+                            <ul class="text-sm space-y-2">
+                                <li class="flex items-start"><span class="mr-2 text-orange-300">▪</span><span>El Gobierno está <strong>desarrollando la reglamentación</strong> técnica.</span></li>
+                                <li class="flex items-start"><span class="mr-2 text-orange-300">▪</span><span>Se aceptan cascos con <strong>certificaciones internacionales</strong> (DOT, ECE, NTC).</span></li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Tarjeta 3: Portabicicletas -->
+                <div class="flip-card">
+                    <div class="flip-card-inner">
+                        <div class="flip-card-front">
+                            <img src="https://img.icons8.com/fluency/96/car.png" alt="Carro con portabicicletas" class="h-24 w-24 mb-4"/>
+                            <h2 class="text-xl font-bold" style="color: var(--primary-blue);">Portabicicletas</h2>
+                        </div>
+                        <div class="flip-card-back">
+                            <h3 class="font-bold text-lg mb-3 border-b border-white/30 pb-2">Uso en vehículos</h3>
+                            <ul class="text-sm space-y-2">
+                                <li class="flex items-start"><span class="mr-2 text-green-300">✓</span><span><strong>Sí, se pueden usar</strong> en vehículos particulares.</span></li>
+                                <li class="flex items-start"><span class="mr-2 text-red-300 font-bold">!</span><span><strong>¡CUIDADO!</strong> No debe obstruir visibilidad ni tapar las placas del vehículo.</span></li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- SECCIÓN 2: IMPLICACIONES PESV -->
+            <section class="section-card p-6 md:p-8">
+                <div class="text-left mb-6">
+                    <h2 class="text-3xl font-bold text-slate-900">Implicaciones para el PESV</h2>
+                    <div class="highlight-line"></div>
+                    <p class="text-slate-600 mt-4">¿Cómo afecta este concepto a tu Plan Estratégico de Seguridad Vial?</p>
+                </div>
+                 <div class="grid grid-cols-1 md:grid-cols-3 gap-8 mt-6">
+                    
+                    <!-- Columna 1 -->
+                    <div class="text-center flex flex-col items-center">
+                         <div class="p-4 rounded-full bg-blue-100 inline-block mb-3">
+                            <img src="https://img.icons8.com/fluency/48/briefcase.png" alt="Maletín de trabajo" class="h-10 w-10"/>
+                        </div>
+                        <h3 class="font-bold text-lg mb-2" style="color: var(--primary-blue);">Movilidad laboral</h3>
+                        <p class="text-sm text-slate-600 mb-4">Gestión de EPP en desplazamientos de trabajo.</p>
+                        <button id="modal-laboral-btn" class="info-button mt-auto"><span>+</span>Ver detalles</button>
+                    </div>
+
+                    <!-- Columna 2 -->
+                     <div class="text-center flex flex-col items-center">
+                        <div class="p-4 rounded-full bg-blue-100 inline-block mb-3">
+                            <img src="https://img.icons8.com/fluency/48/home.png" alt="Casa" class="h-10 w-10"/>
+                        </div>
+                        <h3 class="font-bold text-lg mb-2" style="color: var(--primary-blue);">Desplazamientos ordinarios</h3>
+                        <p class="text-sm text-slate-600 mb-4">Cultura de autocuidado in-itínere.</p>
+                        <button id="modal-ordinario-btn" class="info-button mt-auto"><span>+</span>Ver detalles</button>
+                    </div>
+
+                    <!-- Columna 3 -->
+                     <div class="text-center flex flex-col items-center">
+                        <div class="p-4 rounded-full bg-blue-100 inline-block mb-3">
+                           <img src="https://img.icons8.com/fluency/48/collaboration.png" alt="Colaboración" class="h-10 w-10"/>
+                        </div>
+                        <h3 class="font-bold text-lg mb-2" style="color: var(--primary-blue);">Respeto en la vía</h3>
+                        <p class="text-sm text-slate-600 mb-4">Capacitación a conductores de flota.</p>
+                        <button id="modal-respeto-btn" class="info-button mt-auto"><span>+</span>Ver detalles</button>
+                    </div>
+                 </div>
+            </section>
+            
+            <!-- SECCIÓN 3: ACLARACIÓN -->
+            <section class="section-card p-6 bg-blue-50 border-blue-200">
+                <div class="flex items-center">
+                    <div class="mr-4 flex-shrink-0">
+                        <svg class="h-12 w-12 text-blue-500" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M11.25 11.25l.041-.02a.75.75 0 011.063.852l-.708 2.836a.75.75 0 001.063.853l.041-.021M21 12a9 9 0 11-18 0 9 9 0 0118 0zm-9-3.75h.008v.008H12V8.25z" /></svg>
+                    </div>
+                    <div>
+                        <h3 class="font-bold text-lg" style="color: var(--primary-blue);">Aclaración importante</h3>
+                        <p class="text-sm text-slate-600">Este concepto tiene un carácter <strong class="font-semibold">orientador e informativo</strong>; no es una ley, sino una interpretación oficial de las normas vigentes.</p>
+                    </div>
+                </div>
+            </section>
+        </main>
+
+        <!-- ZONA DE ACCIONES: Documentación y Navegación (Antes del Footer) -->
+        <div class="mt-12 py-8 border-t border-slate-200 text-center bg-white rounded-2xl shadow-sm mx-auto max-w-4xl px-4">
+            <h3 class="text-xl font-bold text-slate-800 mb-6">Documentación y navegación</h3>
+            <div class="flex flex-col sm:flex-row justify-center items-center gap-4">
+                
+                <!-- Botón Consultar Concepto -->
+                <a href="https://mintransporte.gov.co/info/mintransporte/media/anexos/0SvXD0SW.pdf" target="_blank" rel="noopener noreferrer" class="flex items-center justify-center gap-2 text-white font-bold py-3 px-8 rounded-xl shadow-lg transition-transform hover:scale-105 active:scale-95 w-full sm:w-auto" style="background-color: var(--primary-orange);">
+                    <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 10v6m0 0l-3-3m3 3l3-3m2 8H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
+                    </svg>
+                    Consultar concepto
+                </a>
+
+                <!-- Botón Volver al Índice -->
+                <a href="index.html" class="flex items-center justify-center gap-2 text-slate-700 font-bold py-3 px-8 rounded-xl border-2 border-slate-200 hover:bg-slate-50 hover:border-slate-300 transition-colors w-full sm:w-auto">
+                    <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6" />
+                    </svg>
+                    Volver al Índice
+                </a>
+
+            </div>
+        </div>
+
+        <!-- Footer Corporativo Estándar -->
+        <footer class="mt-8 text-center text-slate-500 px-4 pb-8">
+            <div class="border-t-2 border-slate-200 pt-8 flex flex-col items-center gap-6">
+                
+                <!-- Bloque de Créditos y Contrato -->
+                <div class="flex flex-col gap-1 items-center max-w-2xl">
+                    <p class="font-extrabold text-lg uppercase tracking-wide mb-1" style="color: var(--primary-orange);">
+                        Agencia Nacional de Seguridad Vial (ANSV)
+                    </p>
+                    <p class="font-semibold text-slate-700 text-sm">
+                        Derechos Reservados
+                    </p>
+                    <p class="text-sm font-medium text-slate-500 mt-1">
+                        Contrato de Prestación de Servicios PA 461 de 2024
+                    </p>
+                </div>
+
+                <!-- Ejecutado por: Institución Centro de Conocimiento Alejandría -->
+                <div class="flex flex-col items-center gap-3 mt-2 p-4 bg-white rounded-xl shadow-sm border border-slate-100">
+                    <span class="text-[10px] uppercase tracking-widest text-slate-400 font-bold">Ejecutado por</span>
+                    <div class="flex flex-col md:flex-row items-center justify-center gap-4">
+                        <img src="https://i.imgur.com/RNJUE3k.png" alt="Logo Institución Centro de Conocimiento Alejandría" class="h-14 w-auto object-contain transition-transform hover:scale-105" />
+                        <span class="text-sm font-bold text-slate-800 border-l-0 md:border-l-2 border-slate-200 pl-0 md:pl-4">Institución Centro de Conocimiento Alejandría</span>
+                    </div>
+                </div>
+
+                <!-- Firma Diseño -->
+                <div class="mt-4">
+                    <p class="text-[10px] text-slate-400 font-medium tracking-[0.3em] opacity-60 hover:opacity-100 transition-opacity">
+                        DISEÑO POR NEO
+                    </p>
+                </div>
+            </div>
+        </footer>
+    </div>
+
+    <!-- Modal -->
+    <div id="info-modal" class="modal fixed inset-0 bg-black bg-opacity-60 flex items-center justify-center p-4 z-50 opacity-0 pointer-events-none">
+        <div class="modal-content bg-white rounded-2xl w-full max-w-lg mx-auto transform scale-95">
+            <div class="p-6">
+                <div class="flex justify-between items-start">
+                    <h3 id="info-modal-title" class="text-xl font-bold" style="color: var(--primary-blue);"></h3>
+                    <button class="modal-close text-slate-400 hover:text-slate-800 transition-colors text-2xl">&times;</button>
+                </div>
+                <div id="info-modal-text" class="text-slate-700 text-base mt-4 space-y-2"></div>
+            </div>
+             <div class="bg-slate-50 px-6 py-3 text-right rounded-b-2xl border-t">
+                <button class="modal-close-btn bg-slate-200 text-slate-800 font-semibold py-2 px-4 rounded-lg hover:bg-slate-300 transition-colors text-sm">Entendido</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            // Datos para el modal
+            const modalData = {
+                'modal-laboral-btn': {
+                    title: 'Gestión en el PESV: Movilidad laboral',
+                    content: `<div class="flex flex-col items-center gap-4">
+                                <!-- IMAGEN CORREGIDA: Casco de Seguridad -->
+                                <img src="https://img.icons8.com/fluency/96/hard-hat.png" alt="Seguridad Laboral EPP" class="h-24 w-24 drop-shadow-md" onerror="this.onerror=null; this.src='https://placehold.co/96x96/blue/white?text=EPP';"/>
+                                
+                                <div class="w-full space-y-4 text-left">
+                                    <div class="p-4 bg-blue-50 rounded-lg border border-blue-200 text-base">
+                                        <p class="mb-2"><strong style="color: var(--primary-blue);">Obligación de la empresa:</strong></p>
+                                        <p>Si sus colaboradores usan la bicicleta como herramienta de trabajo (mensajeros, domiciliarios), la empresa debe suministrar el casco como <strong>Equipo de Protección Personal (EPP)</strong> e incluirlo en la matriz del SG-SST.</p>
+                                    </div>
+
+                                    <div class="p-4 bg-white rounded-lg border border-slate-200 shadow-sm text-sm">
+                                        <h4 class="font-bold text-slate-800 mb-2">¿Qué son los EPP y por qué importan?</h4>
+                                        <ul class="list-disc list-inside space-y-2 text-slate-600">
+                                            <li><strong>Definición:</strong> Son dispositivos diseñados para ser llevados por el trabajador para protegerlo de riesgos que puedan amenazar su seguridad o salud.</li>
+                                            <li><strong>Importancia:</strong> Aunque no evitan el accidente (para eso es la prevención), actúan como la <strong>última barrera de defensa</strong>. Un casco certificado absorbe la energía del impacto, marcando la diferencia entre una contusión leve y una lesión cerebral grave.</li>
+                                        </ul>
+                                    </div>
+                                </div>
+                              </div>`
+                },
+                'modal-ordinario-btn': {
+                    title: 'Gestión en el PESV: Desplazamientos ordinarios',
+                    content: `<div class="flex flex-col items-center gap-4">
+                                <img src="https://img.icons8.com/fluency/96/bicycle.png" alt="Bicicleta" class="h-20 w-20"/>
+                                <div class="p-4 bg-orange-50 rounded-lg border border-orange-200 text-base w-full text-left">
+                                    <p class="mb-2"><strong>Promoción y Prevención:</strong></p>
+                                    <p>Para los empleados que vienen en bicicleta de casa al trabajo, la empresa debe realizar <strong>campañas de sensibilización</strong> sobre el uso del casco certificado, aunque la ley nacional no lo exija obligatoriamente en todos los casos.</p>
+                                </div>
+                              </div>`
+                },
+                'modal-respeto-btn': {
+                    title: 'Gestión en el PESV: Respeto en la vía',
+                    content: `<div class="flex flex-col items-center gap-4">
+                                <img src="https://img.icons8.com/fluency/96/traffic-light.png" alt="Semáforo" class="h-20 w-20"/>
+                                <div class="p-4 bg-green-50 rounded-lg border border-green-200 text-base w-full text-left">
+                                    <p class="mb-2"><strong>Capacitación a conductores:</strong></p>
+                                    <p>El Plan de Formación del PESV debe incluir módulos específicos para los conductores de vehículos motorizados sobre la <strong>distancia de seguridad (1.5m)</strong> al adelantar ciclistas y la prioridad de paso de los actores vulnerables.</p>
+                                </div>
+                              </div>`
+                }
+            };
+
+            const modal = document.getElementById('info-modal');
+            const modalTitle = document.getElementById('info-modal-title');
+            const modalText = document.getElementById('info-modal-text');
+
+            // Manejador de eventos
+            document.querySelectorAll('.info-button').forEach(button => {
+                button.addEventListener('click', (e) => {
+                    e.stopPropagation();
+                    const data = modalData[button.id];
+                    if (data) {
+                        modalTitle.textContent = data.title;
+                        modalText.innerHTML = data.content;
+                        openModal(modal);
+                    }
+                });
+            });
+
+            // Funciones de apertura y cierre
+            const openModal = (modal) => {
+                modal.classList.remove('opacity-0', 'pointer-events-none');
+                modal.querySelector('.modal-content').classList.remove('scale-95');
+            };
+
+            const closeModal = (modal) => {
+                modal.classList.add('opacity-0', 'pointer-events-none');
+                modal.querySelector('.modal-content').classList.add('scale-95');
+            };
+
+            modal.querySelectorAll('.modal-close, .modal-close-btn').forEach(btn => {
+                btn.addEventListener('click', () => closeModal(modal));
+            });
+            
+            modal.addEventListener('click', (e) => {
+                if (e.target === modal) closeModal(modal);
+            });
+        });
+    </script>
+</body>
+</html>

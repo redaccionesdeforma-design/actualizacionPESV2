@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="es-CO">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Resumen: 5 Cambios esenciales del PESV (ANSV)</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            /* Palette */
+            --primary-orange: #da723f; /* Naranja de Alerta */
+            --primary-blue: #003189; /* Azul Corporativo */
+            
+            /* UI Colors */
+            --text-dark: #1e293b; /* slate-800 */
+            --bg-light: #f8fafc; /* slate-50 */
+            --border-color: #fdeee7;
+        }
+        body {
+            font-family: 'Inter', sans-serif;
+            color: var(--text-dark);
+            background-color: var(--bg-light);
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+        
+        .section-card {
+            background-color: white;
+            border-radius: 1.75rem;
+            border: 3px solid var(--border-color);
+            box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 8px 10px -6px rgba(0, 0, 0, 0.05);
+            display: flex;
+            flex-direction: column;
+            transition: transform 0.3s ease, box-shadow 0.3s ease, scale 0.3s ease;
+            position: relative;
+            overflow: hidden;
+            height: 100%;
+        }
+        .section-card:hover {
+            scale: 1.01;
+            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.25);
+        }
+        
+        .info-button {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            padding: 0.8rem 1.8rem;
+            border-radius: 1rem;
+            font-weight: 800;
+            color: white;
+            background-color: var(--primary-blue);
+            transition: background-color 0.3s ease;
+            text-decoration: none;
+            text-transform: uppercase;
+        }
+        .info-button:hover {
+            background-color: #0045b8;
+        }
+
+        .card-icon-bg {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            opacity: 0.07;
+            transform: scale(1.5);
+            pointer-events: none;
+            filter: grayscale(100%) brightness(0.8);
+        }
+
+        /* Estilo específico para el icono naranja suave */
+        .icon-soft-orange {
+            opacity: 0.15;
+            filter: sepia(100%) hue-rotate(-30deg) saturate(200%);
+        }
+
+        /* Clase de estilo para el texto resaltado en naranja (impacto) */
+        .text-impact-orange {
+            color: var(--primary-orange);
+            font-weight: 700;
+            display: inline;
+        }
+    </style>
+</head>
+<body class="p-4 md:p-12">
+    <header class="text-center mb-12 md:mb-16 bg-white p-6 rounded-2xl shadow-lg border-b-4 border-orange-500 max-w-7xl mx-auto w-full">
+        
+        <!-- Logo de la ANSV Solo y Centrado - TAMAÑO AJUSTADO -->
+        <img src="https://i.imgur.com/pcF6qAc.png" alt="Logo de la Agencia Nacional de Seguridad Vial (ANSV)" class="h-32 md:h-36 w-auto object-contain mx-auto mb-6" onerror="this.onerror=null; this.src='https://placehold.co/100x80/003189/ffffff?text=ANSV';"/>
+        
+        <h1 class="text-5xl md:text-6xl font-black mb-2" style="color: var(--primary-blue);">
+            ¡ALERTA PESV!
+        </h1>
+        <p class="text-2xl md:text-3xl font-extrabold" style="color: var(--primary-orange);">
+            5 cambios normativos que debes integrar hoy
+        </p>
+        <p class="text-base text-slate-600 mt-3 max-w-3xl mx-auto leading-relaxed">
+            Haz clic en cada tarjeta para sumergirte en los detalles que aseguran el cumplimiento y la seguridad de tu operación vial.
+        </p>
+    </header>
+
+    <!-- Se ajusta la grilla para 3 columnas para 6 tarjetas -->
+    <main class="max-w-7xl mx-auto grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8 w-full flex-grow">
+        
+        <!-- Tarjeta 1: Decreto 402 -->
+        <div class="section-card">
+            <img src="https://img.icons8.com/fluency/96/bicycle.png" class="h-48 w-48 card-icon-bg" alt="Icono bicicleta"/>
+            <div class="p-6 md:p-8 flex-grow relative z-10">
+                <span class="text-lg font-bold" style="color: var(--primary-orange);">Decreto 402 de 2025</span>
+                <h2 class="text-2xl font-bold mb-4 mt-1" style="color: var(--primary-blue);">1. Fomento a la bici</h2>
+                <p class="text-slate-600 text-base">Se formaliza el impulso al uso de la bicicleta. El PESV debe incluir medidas concretas para la <span class="text-impact-orange">promoción, seguridad y protección</span> de los ciclistas corporativos.</p>
+            </div>
+            <div class="text-center p-6 bg-slate-50 border-t-2 border-slate-100">
+                <!-- Link Relativo -->
+                <a href="Decreto402.html" class="info-button">
+                    Saber más
+                </a>
+            </div>
+        </div>
+
+        <!-- Tarjeta 2: Ley 2486 -->
+        <div class="section-card">
+            <img src="https://i.imgur.com/CUg6MKB.png" class="h-48 w-48 card-icon-bg" alt="Icono scooter eléctrico"/>
+            <div class="p-6 md:p-8 flex-grow relative z-10">
+                <span class="text-lg font-bold" style="color: var(--primary-orange);">Ley 2486 de 2025</span>
+                <h2 class="text-2xl font-bold mb-4 mt-1" style="color: var(--primary-blue);">2. Movilidad eléctrica</h2>
+                <p class="text-slate-600 text-base">Esta ley regula el uso de patinetas y bicicletas eléctricas. Los elementos de protección como el <span class="text-impact-orange">casco y las reglas de circulación</span> deben estar claramente definidos en tu PESV.</p>
+            </div>
+            <div class="text-center p-6 bg-slate-50 border-t-2 border-slate-100">
+                <!-- Link Relativo -->
+                <a href="Ley2486.html" class="info-button">
+                    Saber más
+                </a>
+            </div>
+        </div>
+
+        <!-- Tarjeta 3: Concepto de Cascos (MODIFICADA: Fondo Gris Claro, Icono Naranja Suave) -->
+        <div class="section-card bg-gray-100 border-gray-200">
+            <img src="https://i.imgur.com/Sb1KoYd.png" class="h-48 w-48 card-icon-bg icon-soft-orange" alt="Icono casco"/>
+            <div class="p-6 md:p-8 flex-grow relative z-10">
+                <span class="text-lg font-bold" style="color: var(--primary-orange);">Concepto normativo</span>
+                <h2 class="text-2xl font-bold mb-4 mt-1" style="color: var(--primary-blue);">3. Uso de casco bici</h2>
+                <p class="text-slate-600 text-base">Se aclara que el uso del casco por parte de ciclistas no es obligatorio por ley, pero sí lo es a <span class="text-impact-orange">nivel interno empresarial</span> según el PESV. Enfocado en la prevención.</p>
+            </div>
+            <div class="text-center p-6 bg-gray-200 border-t-2 border-gray-300">
+                <!-- Link Relativo -->
+                <a href="ConceptoCascos.html" class="info-button">
+                    Saber más
+                </a>
+            </div>
+        </div>
+
+        <!-- Tarjeta 4: Resolución 14305 (SINST) -->
+        <div class="section-card bg-orange-50 border-orange-200">
+            <img src="https://img.icons8.com/fluency/96/data-migration.png" class="h-48 w-48 card-icon-bg" alt="Icono migración de datos"/>
+            <div class="p-6 md:p-8 flex-grow relative z-10">
+                <span class="text-lg font-bold" style="color: var(--primary-orange);">Resolución 14305</span>
+                <h2 class="text-2xl font-black mb-4 mt-1" style="color: var(--primary-blue);">4. Reporte al SINST</h2>
+                <p class="text-slate-600 text-base mb-4">La migración del PESV a la nueva plataforma SINST – VIGIA 2 ya finalizó es <span class="text-impact-orange">obligatoria y el responsable de la calidad de los datos es la empresa</span>.</p>
+            </div>
+            <div class="text-center p-6 bg-orange-100 border-t-2 border-orange-200">
+                <!-- Link Relativo -->
+                <a href="Resolucion14305.html" class="info-button">
+                    Ver detalles
+                </a>
+            </div>
+        </div>
+
+        <!-- Tarjeta 5: CALE -->
+        <div class="section-card">
+            <img src="https://img.icons8.com/fluency/96/certification.png" class="h-48 w-48 card-icon-bg" alt="Icono certificación"/>
+            <div class="p-6 md:p-8 flex-grow relative z-10">
+                <span class="text-lg font-bold" style="color: var(--primary-orange);">Resolución 20253040037125</span>
+                <h2 class="text-2xl font-bold mb-4 mt-1" style="color: var(--primary-blue);">5. Certificación de conductores</h2>
+                <p class="text-slate-600 text-base">Se define un nuevo estándar para validar la <span class="text-impact-orange">competencia de los conductores</span>. Las empresas deben asegurar que su personal cumple con este requisito de formación.</p>
+            </div>
+            <div class="text-center p-6 bg-slate-50 border-t-2 border-slate-100">
+                <!-- Link Relativo -->
+                <a href="CALE.html" class="info-button">
+                    Saber más
+                </a>
+            </div>
+        </div>
+
+        <!-- Tarjeta 6: Resolución 1843 (EMO) -->
+        <div class="section-card">
+            <img src="https://i.imgur.com/i9lMt8N.png" class="h-48 w-48 card-icon-bg" alt="Icono medicina ocupacional"/>
+            <div class="p-6 md:p-8 flex-grow relative z-10">
+                <span class="text-lg font-bold" style="color: var(--primary-orange);">Resolución 1843 de 2025</span>
+                <h2 class="text-2xl font-bold mb-4 mt-1" style="color: var(--primary-blue);">6. Exámenes médicos</h2>
+                <p class="text-slate-600 text-base">Se actualizan los requisitos para los Exámenes Médicos Ocupacionales, poniendo énfasis en la <span class="text-impact-orange">aptitud física y mental</span> para conductores y operarios de maquinaria.</p>
+            </div>
+            <div class="text-center p-6 bg-slate-50 border-t-2 border-slate-100">
+                <!-- Link Relativo -->
+                <a href="Resolucion1843.html" class="info-button">
+                    Saber más
+                </a>
+            </div>
+        </div>
+    </main>
+
+    <!-- Footer Corporativo -->
+    <footer class="max-w-7xl mx-auto w-full mt-16 text-center text-slate-500 px-4 pb-8">
+        <div class="border-t-2 border-slate-200 pt-8 flex flex-col items-center gap-6">
+            
+            <!-- Bloque de Créditos y Contrato -->
+            <div class="flex flex-col gap-1 items-center max-w-2xl">
+                <p class="font-extrabold text-lg uppercase tracking-wide mb-1" style="color: var(--primary-orange);">
+                    Agencia Nacional de Seguridad Vial (ANSV)
+                </p>
+                <p class="font-semibold text-slate-700 text-sm">
+                    Derechos Reservados
+                </p>
+                <p class="text-sm font-medium text-slate-500 mt-1">
+                    Contrato de Prestación de Servicios PA 461 de 2024
+                </p>
+            </div>
+
+            <!-- Ejecutado por: Institución Centro de Conocimiento Alejandría -->
+            <div class="flex flex-col items-center gap-3 mt-2 p-4 bg-white rounded-xl shadow-sm border border-slate-100">
+                <span class="text-[10px] uppercase tracking-widest text-slate-400 font-bold">Ejecutado por</span>
+                <div class="flex flex-col md:flex-row items-center justify-center gap-4">
+                    <img src="https://i.imgur.com/RNJUE3k.png" alt="Logo Institución Centro de Conocimiento Alejandría" class="h-14 w-auto object-contain transition-transform hover:scale-105" />
+                    <span class="text-sm font-bold text-slate-800 border-l-0 md:border-l-2 border-slate-200 pl-0 md:pl-4">Institución Centro de Conocimiento Alejandría</span>
+                </div>
+            </div>
+
+            <!-- Firma Diseño -->
+            <div class="mt-4">
+                <p class="text-[10px] text-slate-400 font-medium tracking-[0.3em] opacity-60 hover:opacity-100 transition-opacity">
+                    DISEÑO POR NEO
+                </p>
+            </div>
+        </div>
+    </footer>
+</body>
+</html>

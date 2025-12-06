@@ -1,0 +1,486 @@
+<!DOCTYPE html>
+<html lang="es-CO">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Infografía: CALE - Nuevo estándar para conductores</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;900&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            /* Palette */
+            --primary-orange: #da723f;
+            --primary-blue: #003189;
+            
+            /* UI Colors */
+            --text-dark: #1e293b;
+            --bg-orange-light: #FFF9F5;
+            --border-color: #fdeee7;
+        }
+        body {
+            font-family: 'Inter', sans-serif;
+            color: var(--text-dark);
+            background-color: var(--bg-orange-light);
+            scroll-behavior: smooth;
+        }
+        
+        .highlight-line {
+            height: 4px;
+            width: 80px;
+            background-color: var(--primary-blue);
+            margin: 0.5rem 0 0;
+        }
+        .highlight-line-center {
+            margin: 0.5rem auto 0;
+        }
+
+        .section-card {
+            background-color: white;
+            border-radius: 1.5rem;
+            border: 2px solid var(--border-color);
+            box-shadow: 0 10px 15px -3px rgb(0 0 0 / 0.05), 0 4px 6px -4px rgb(0 0 0 / 0.05);
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+        .section-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 20px 25px -5px rgba(218, 114, 63, 0.1), 0 8px 10px -6px rgba(218, 114, 63, 0.1);
+        }
+        
+        /* Modal */
+        .modal { transition: opacity 0.3s ease, transform 0.3s ease; }
+        .modal .modal-content { 
+            transition: transform 0.3s ease;
+            border: 3px solid var(--primary-orange);
+            box-shadow: 0 10px 25px -5px rgba(218, 114, 63, 0.3);
+        }
+        
+        @keyframes pulse {
+            0% { transform: scale(1); box-shadow: 0 0 0 0 rgba(0, 49, 137, 0.4); }
+            70% { transform: scale(1); box-shadow: 0 0 0 10px rgba(0, 49, 137, 0); }
+            100% { transform: scale(1); box-shadow: 0 0 0 0 rgba(0, 49, 137, 0); }
+        }
+        .info-button {
+           display: inline-flex;
+           background-color: #EBF8FF;
+           color: var(--primary-blue);
+           padding: 0.5rem 1rem;
+           border-radius: 9999px;
+           font-weight: 600;
+           font-size: 0.875rem;
+           align-items: center;
+           cursor: pointer;
+           border: 1px solid #BEE3F8;
+           transition: all 0.2s ease-in-out;
+           animation: pulse 2.5s infinite;
+           box-shadow: 0 4px 6px -1px rgb(0 0 0 / 0.1), 0 2px 4px -2px rgb(0 0 0 / 0.1);
+        }
+        .info-button:hover {
+            background-color: #dbeafe;
+            transform: scale(1.05);
+        }
+        .info-button span {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 24px;
+            height: 24px;
+            border-radius: 50%;
+            background-color: var(--primary-blue);
+            color: white;
+            font-size: 1.1rem;
+            font-weight: bold;
+            margin-right: 0.5rem;
+        }
+
+        /* --- ESTILOS FLIP CARD --- */
+        .flip-card {
+            background-color: transparent;
+            height: 220px; /* Altura fija necesaria */
+            perspective: 1000px;
+        }
+
+        .flip-card-inner {
+            position: relative;
+            width: 100%;
+            height: 100%;
+            text-align: center;
+            transition: transform 0.6s;
+            transform-style: preserve-3d;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+            border-radius: 1rem;
+        }
+
+        .flip-card:hover .flip-card-inner {
+            transform: rotateY(180deg);
+        }
+
+        .flip-card-front, .flip-card-back {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            -webkit-backface-visibility: hidden;
+            backface-visibility: hidden;
+            border-radius: 1rem;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            padding: 1.5rem;
+        }
+
+        .flip-card-front {
+            background-color: white;
+            color: black;
+            border: 2px solid var(--border-color);
+        }
+
+        .flip-card-back {
+            background-color: var(--primary-blue);
+            color: white;
+            transform: rotateY(180deg);
+            border: 2px solid var(--primary-blue);
+        }
+        
+        .flip-card-back p {
+            color: white !important;
+        }
+        
+        /* Icono de ayuda pequeño */
+        .help-icon {
+            display: inline-flex;
+            justify-content: center;
+            align-items: center;
+            width: 1.2rem;
+            height: 1.2rem;
+            background-color: var(--primary-orange);
+            color: white;
+            border-radius: 50%;
+            font-size: 0.75rem;
+            font-weight: bold;
+            cursor: pointer;
+            vertical-align: middle;
+            margin-left: 0.25rem;
+        }
+    </style>
+</head>
+<body class="antialiased">
+
+    <!-- Botón flotante de Índice/Inicio -->
+    <a href="index.html" class="fixed top-4 left-4 z-50 p-3 rounded-xl shadow-xl font-bold transition-all duration-300 hover:scale-[1.03] active:scale-95 text-white flex items-center space-x-1 sm:space-x-2" style="background-color: var(--primary-blue); border: 2px solid white;">
+        <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" viewBox="0 0 20 20" fill="currentColor">
+            <path d="M10.707 2.293a1 1 0 00-1.414 0l-7 7a1 1 0 001.414 1.414L4 10.414V17a1 1 0 001 1h2a1 1 0 001-1v-2a1 1 0 011-1h2a1 1 0 011 1v2a1 1 0 001 1h2a1 1 0 001-1v-6.586l.293.293a1 1 0 001.414-1.414l-7-7z" />
+        </svg>
+        <span class="hidden sm:inline text-sm">Índice</span>
+    </a>
+    
+    <div class="bg-white shadow-sm" id="top">
+        <header class="text-center py-8">
+            <div class="container mx-auto px-4">
+                 <img src="https://i.imgur.com/O4SoFPn.png" alt="Logo Seguridad Vial" class="h-32 md:h-36 w-auto object-contain mx-auto mb-4" onerror="this.onerror=null; this.src='https://placehold.co/100x80/003189/ffffff?text=ANSV';"/>
+                <h1 class="text-3xl md:text-4xl font-black tracking-tight" style="color: var(--primary-blue);">
+                    Un nuevo estándar para tus conductores
+                </h1>
+                <p class="mt-2 text-lg md:text-xl font-bold text-slate-800">Cómo la resolución sobre los CALE fortalece la seguridad vial de tu empresa</p>
+                <div class="highlight-line highlight-line-center" style="background-color: var(--primary-orange);"></div>
+                <p class="mt-4 text-sm font-semibold text-orange-800 bg-orange-100 rounded-full py-1.5 px-5 inline-block">RESOLUCIÓN NÚMERO 20253040037125</p>
+            </div>
+        </header>
+    </div>
+
+    <div class="container mx-auto p-4 sm:p-6 md:p-8 max-w-5xl">
+        <main class="space-y-10 mt-8">
+            
+            <section class="section-card p-6 md:p-8" id="que-son-cale">
+                <div class="flex flex-col md:flex-row items-center gap-8">
+                    <div class="flex-shrink-0">
+                        <img src="https://img.icons8.com/fluency/144/verified-account.png" alt="Licencia Verificada" class="h-36 w-36"/>
+                    </div>
+                    <div class="text-center md:text-left flex-1">
+                        <h2 class="text-3xl font-bold text-slate-900">¿Qué son los CALE y por qué importan?</h2>
+                        <div class="highlight-line"></div>
+                        <p class="mt-4 text-slate-600 text-base mb-4">Los <strong style="color:var(--primary-orange);">CALE</strong> transforman la manera en que se obtienen las licencias, pasando de un modelo educativo a uno evaluativo riguroso.</p>
+                        
+                        <!-- Botón para explicar qué son los CALE en modal -->
+                        <button id="cale-def-btn" class="info-button mb-4">
+                            <span>?</span> ¿Qué es un CALE?
+                        </button>
+
+                        <div class="p-3 bg-blue-50 border border-blue-200 rounded-lg text-sm">
+                            <p><strong style="color: var(--primary-blue);">Impacto en tu PESV:</strong> Esta norma fortalece directamente el pilar de <strong class="font-semibold">Gestión del factor humano</strong>.</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <section class="section-card p-6 md:p-8" id="evaluaciones-clave">
+                <div class="text-left mb-6">
+                    <h2 class="text-3xl font-bold text-slate-900">De la teoría a la práctica real: las 3 evaluaciones clave</h2>
+                    <div class="highlight-line"></div>
+                </div>
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                    <div class="text-center">
+                        <img src="https://img.icons8.com/fluency/96/brain.png" class="h-20 w-20 mx-auto mb-2"/>
+                        <h3 class="font-bold text-xl mb-2" style="color: var(--primary-blue);">1. Prueba teórica</h3>
+                        <p class="text-slate-600 text-sm">Evalúa conocimientos en normas, movilidad segura, el vehículo y señalización.</p>
+                        <button class="info-button mt-4" id="teorica-btn"><span>+</span>Para tu empresa</button>
+                    </div>
+                    <div class="text-center">
+                        <img src="https://i.imgur.com/HWINYzv.png" class="h-20 w-20 mx-auto mb-2"/>
+                        <h3 class="font-bold text-xl mb-2" style="color: var(--primary-blue);">2. Prueba de destreza</h3>
+                        <p class="text-slate-600 text-sm">Evalúa la habilidad para maniobrar el vehículo sin riesgo en un entorno controlado.</p>
+                        <button class="info-button mt-4" id="destreza-btn"><span>+</span>Para tu empresa</button>
+                    </div>
+                    <div class="text-center">
+                        <img src="https://img.icons8.com/fluency/96/road.png" class="h-20 w-20 mx-auto mb-2"/>
+                        <h3 class="font-bold text-xl mb-2" style="color: var(--primary-blue);">3. Prueba en vía pública</h3>
+                        <p class="text-slate-600 text-sm">Evalúa la interacción real con otros actores viales y la conducción segura en el tráfico.</p>
+                        <button class="info-button mt-4" id="via-publica-btn"><span>+</span>Para tu empresa</button>
+                    </div>
+                </div>
+            </section>
+            
+            <section class="section-card p-6 md:p-8" id="beneficios-directos">
+                 <div class="text-left mb-6">
+                    <h2 class="text-3xl font-bold text-slate-900">Beneficio directo para tu PESV</h2>
+                    <div class="highlight-line"></div>
+                    <p class="text-sm text-slate-400 mt-2 italic">(Pasa el cursor o toca las tarjetas para ver el detalle)</p>
+                </div>
+                
+                <!-- Grid con Flip Cards -->
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                    
+                    <!-- Tarjeta 1 -->
+                    <div class="flip-card">
+                        <div class="flip-card-inner">
+                            <div class="flip-card-front">
+                                <img src="https://img.icons8.com/fluency/96/commercial-development-management.png" alt="Contratación" class="h-20 w-20 mb-4"/>
+                                <h4 class="font-bold text-lg leading-tight" style="color: var(--primary-blue);">Contratación más confiable</h4>
+                            </div>
+                            <div class="flip-card-back">
+                                <h4 class="font-bold text-lg mb-2">Contratación más confiable</h4>
+                                <p class="text-sm">Certeza de que los nuevos conductores poseen las habilidades técnicas y el conocimiento normativo mínimo exigido por ley.</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Tarjeta 2 -->
+                    <div class="flip-card">
+                        <div class="flip-card-inner">
+                            <div class="flip-card-front">
+                                <img src="https://i.imgur.com/jazobXu.png" alt="Reducción de riesgo" class="h-20 w-20 mb-4"/>
+                                <h4 class="font-bold text-lg leading-tight" style="color: var(--primary-blue);">Reducción del riesgo</h4>
+                            </div>
+                            <div class="flip-card-back">
+                                <h4 class="font-bold text-lg mb-2">Reducción del riesgo</h4>
+                                <p class="text-sm">Menor probabilidad de siniestros relacionados con errores humanos e impericia, impactando positivamente tus indicadores de seguridad vial.</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Tarjeta 3 -->
+                    <div class="flip-card">
+                        <div class="flip-card-inner">
+                            <div class="flip-card-front">
+                                <img src="https://img.icons8.com/fluency/96/e-learning.png" alt="Capacitación" class="h-20 w-20 mb-4"/>
+                                <h4 class="font-bold text-lg leading-tight" style="color: var(--primary-blue);">Capacitación enfocada</h4>
+                            </div>
+                            <div class="flip-card-back">
+                                <h4 class="font-bold text-lg mb-2">Capacitación enfocada</h4>
+                                <p class="text-sm">Permite que tu plan de formación empresarial se concentre en riesgos específicos de tu operación, asumiendo que las bases ya están cubiertas.</p>
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+            </section>
+             
+             <section class="section-card p-6 bg-blue-50 border-blue-200">
+                <div class="flex items-center">
+                    <div class="mr-4 flex-shrink-0">
+                        <img src="https://img.icons8.com/fluency/96/search.png" alt="Monitoreo" class="h-16 w-16"/>
+                    </div>
+                    <div>
+                        <h3 class="font-bold text-lg" style="color: var(--primary-blue);">Un sistema en constante evaluación</h3>
+                        <p class="text-sm text-slate-600">
+                            La ANSV evaluará el impacto de estos exámenes y publicará anualmente el promedio de calificación por 
+                            <strong class="text-slate-800">CEA</strong> 
+                            <span id="cea-info-btn" class="help-icon" title="Ver definición">?</span>
+                            , dándote una herramienta más para evaluar la calidad de la formación de tus candidatos.
+                        </p>
+                    </div>
+                </div>
+            </section>
+        </main>
+
+        <!-- ZONA DE ACCIONES: Resolución y Volver al Índice (Antes del Footer) -->
+        <div class="mt-12 py-8 border-t border-slate-200 text-center bg-white rounded-2xl shadow-sm mx-auto max-w-4xl px-4">
+            <h3 class="text-xl font-bold text-slate-800 mb-6">Documentación y Navegación</h3>
+            <div class="flex flex-col sm:flex-row justify-center items-center gap-4">
+                
+                <!-- Botón Consultar Resolución -->
+                <a href="https://mintransporte.gov.co/info/mintransporte/media/anexos/Cm0eM2qD.pdf" target="_blank" rel="noopener noreferrer" class="flex items-center justify-center gap-2 text-white font-bold py-3 px-8 rounded-xl shadow-lg transition-transform hover:scale-105 active:scale-95 w-full sm:w-auto" style="background-color: var(--primary-orange);">
+                    <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 10v6m0 0l-3-3m3 3l3-3m2 8H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
+                    </svg>
+                    Consultar Resolución
+                </a>
+
+                <!-- Botón Volver al Índice -->
+                <a href="index.html" class="flex items-center justify-center gap-2 text-slate-700 font-bold py-3 px-8 rounded-xl border-2 border-slate-200 hover:bg-slate-50 hover:border-slate-300 transition-colors w-full sm:w-auto">
+                    <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6" />
+                    </svg>
+                    Volver al Índice
+                </a>
+
+            </div>
+        </div>
+
+        <!-- Footer Corporativo Estándar -->
+        <footer class="mt-8 text-center text-slate-500 px-4 pb-8">
+            <div class="border-t-2 border-slate-200 pt-8 flex flex-col items-center gap-6">
+                
+                <!-- Bloque de Créditos y Contrato -->
+                <div class="flex flex-col gap-1 items-center max-w-2xl">
+                    <p class="font-extrabold text-lg uppercase tracking-wide mb-1" style="color: var(--primary-orange);">
+                        Agencia Nacional de Seguridad Vial (ANSV)
+                    </p>
+                    <p class="font-semibold text-slate-700 text-sm">
+                        Derechos Reservados
+                    </p>
+                    <p class="text-sm font-medium text-slate-500 mt-1">
+                        Contrato de Prestación de Servicios PA 461 de 2024
+                    </p>
+                </div>
+
+                <!-- Ejecutado por: Institución Centro de Conocimiento Alejandría -->
+                <div class="flex flex-col items-center gap-3 mt-2 p-4 bg-white rounded-xl shadow-sm border border-slate-100">
+                    <span class="text-[10px] uppercase tracking-widest text-slate-400 font-bold">Ejecutado por</span>
+                    <div class="flex flex-col md:flex-row items-center justify-center gap-4">
+                        <img src="https://i.imgur.com/RNJUE3k.png" alt="Logo Institución Centro de Conocimiento Alejandría" class="h-14 w-auto object-contain transition-transform hover:scale-105" />
+                        <span class="text-sm font-bold text-slate-800 border-l-0 md:border-l-2 border-slate-200 pl-0 md:pl-4">Institución Centro de Conocimiento Alejandría</span>
+                    </div>
+                </div>
+
+                <!-- Firma Diseño -->
+                <div class="mt-4">
+                    <p class="text-[10px] text-slate-400 font-medium tracking-[0.3em] opacity-60 hover:opacity-100 transition-opacity">
+                        DISEÑO POR NEO
+                    </p>
+                </div>
+            </div>
+        </footer>
+    </div>
+
+    <!-- Modal -->
+     <div id="info-modal" class="modal fixed inset-0 bg-black bg-opacity-60 flex items-center justify-center p-4 z-50 opacity-0 pointer-events-none">
+        <div class="modal-content bg-white rounded-2xl w-full max-w-lg mx-auto transform scale-95">
+            <div class="p-6">
+                <div class="flex justify-between items-start">
+                    <h3 id="info-modal-title" class="text-xl font-bold" style="color: var(--primary-blue);"></h3>
+                    <button class="modal-close text-slate-400 hover:text-slate-800 transition-colors text-2xl">&times;</button>
+                </div>
+                <div id="info-modal-text" class="text-slate-700 text-base mt-4 space-y-2"></div>
+            </div>
+             <div class="bg-slate-50 px-6 py-3 text-right rounded-b-2xl border-t">
+                <button class="modal-close-btn bg-slate-200 text-slate-800 font-semibold py-2 px-4 rounded-lg hover:bg-slate-300 transition-colors text-sm">Entendido</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            // Datos para el modal de cada botón
+            const modalData = {
+                'cale-def-btn': {
+                    title: 'Definición: CALE',
+                    content: `<div class="flex flex-col items-center gap-4">
+                                <img src="https://img.icons8.com/fluency/96/test-passed.png" alt="Evaluación CALE" class="h-24 w-24 drop-shadow-md" onerror="this.onerror=null; this.src='https://placehold.co/96x96/orange/white?text=CALE';"/>
+                                <div class="p-4 bg-orange-50 rounded-lg border border-orange-200 text-base w-full">
+                                    <p class="mb-2 text-center text-lg"><strong style="color: var(--primary-orange);">Centro de Apoyo Logístico de Evaluación</strong></p>
+                                    <p class="mb-3 text-justify">Son organismos tecnológicos acreditados cuyo único fin es <strong>evaluar</strong>. Aquí el aspirante presenta sus pruebas teóricas y prácticas de forma digital y monitoreada.</p>
+                                    <div class="bg-white p-3 rounded border border-orange-100 shadow-sm">
+                                        <p class="text-sm text-slate-600 text-center"><em>"El CALE no te enseña a conducir, verifica que sepas hacerlo para que la licencia sea un sello de garantía."</em></p>
+                                    </div>
+                                </div>
+                              </div>`
+                },
+                'cea-info-btn': {
+                    title: 'Definición: CEA',
+                    content: `<div class="flex flex-col items-center gap-4">
+                                <!-- IMAGEN CORREGIDA: Volante para representar enseñanza práctica -->
+                                <img src="https://img.icons8.com/fluency/96/steering-wheel.png" alt="Escuela de Conducción CEA" class="h-24 w-24 drop-shadow-md" onerror="this.onerror=null; this.src='https://placehold.co/96x96/003189/white?text=CEA';"/>
+                                <div class="p-4 bg-blue-50 rounded-lg border border-blue-200 text-base w-full">
+                                    <p class="mb-2 text-center text-lg"><strong style="color: var(--primary-blue);">Centro de Enseñanza Automovilística</strong></p>
+                                    <p class="mb-3 text-justify">Son las tradicionales "Autoescuelas". Su misión es pedagógica: <strong>formar y capacitar</strong> al aspirante con clases teóricas y prácticas antes de que vaya al CALE.</p>
+                                    <div class="bg-white p-3 rounded border border-blue-100 shadow-sm">
+                                        <p class="text-sm text-slate-600 text-center"><em>"El CEA es tu entrenador; el CALE es el árbitro que decide si estás listo para la vía."</em></p>
+                                    </div>
+                                </div>
+                              </div>`
+                },
+                'teorica-btn': {
+                    title: 'Beneficio: Prueba Teórica',
+                    content: `<div class="p-4 bg-blue-50 rounded-lg border border-blue-200 flex items-start text-base">
+                                <img src="https://img.icons8.com/fluency/48/knowledge-sharing.png" class="h-12 w-12 mr-4 flex-shrink-0"/>
+                                <p>Asegura que tus conductores tienen una base sólida sobre comportamiento seguro, normas y señalización, reduciendo errores por desconocimiento.</p>
+                              </div>`
+                },
+                'destreza-btn': {
+                    title: 'Beneficio: Prueba de Destreza',
+                    content: `<div class="p-4 bg-green-50 rounded-lg border border-green-200 flex items-start text-base">
+                                <img src="https://i.imgur.com/tjGWDoH.png" class="h-12 w-12 mr-4 flex-shrink-0"/>
+                                <p>Garantiza que el conductor domina maniobras críticas en un entorno seguro. Para vehículos de carga, esto incluye estacionamiento, reversa en curva y manejo de remolques, minimizando el riesgo de incidentes por impericia.</p>
+                              </div>`
+                },
+                'via-publica-btn': {
+                    title: 'Beneficio: Prueba en Vía Pública',
+                    content: `<div class="p-4 bg-yellow-50 rounded-lg border border-yellow-200 flex items-start text-base">
+                                <img src="https://img.icons8.com/fluency/48/traffic-jam.png" class="h-12 w-12 mr-4 flex-shrink-0"/>
+                                <p>Confirma que el conductor puede interactuar de forma segura y cortés en el tráfico real, anticipando riesgos y protegiendo a otros actores viales, lo que es clave para la imagen y seguridad de tu empresa.</p>
+                              </div>`
+                }
+            };
+            const modal = document.getElementById('info-modal');
+            const modalTitle = document.getElementById('info-modal-title');
+            const modalText = document.getElementById('info-modal-text');
+
+            // Manejador de eventos para los botones de información (incluye botones nuevos y antiguos)
+            document.querySelectorAll('.info-button, .help-icon').forEach(button => {
+                button.addEventListener('click', (e) => {
+                    e.stopPropagation();
+                    const data = modalData[button.id];
+                    if (data) {
+                        modalTitle.textContent = data.title;
+                        modalText.innerHTML = data.content;
+                        openModal(modal);
+                    }
+                });
+            });
+
+            // Función para abrir el modal
+            const openModal = (modal) => {
+                modal.classList.remove('opacity-0', 'pointer-events-none');
+                modal.querySelector('.modal-content').classList.remove('scale-95');
+            };
+
+            // Función para cerrar el modal
+            const closeModal = (modal) => {
+                modal.classList.add('opacity-0', 'pointer-events-none');
+                modal.querySelector('.modal-content').classList.add('scale-95');
+            };
+
+            // Eventos para cerrar el modal
+            modal.querySelectorAll('.modal-close, .modal-close-btn').forEach(btn => {
+                btn.addEventListener('click', () => closeModal(modal));
+            });
+            
+            modal.addEventListener('click', (e) => {
+                if (e.target === modal) closeModal(modal);
+            });
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,753 @@
+<!DOCTYPE html>
+<html lang="es-CO">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Infografía Interactiva: Ley 2486 de 2025 - Movilidad eléctrica personal</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            /* Palette */
+            --primary-orange: #da723f;
+            --primary-blue: #003189;
+            --accent-red: #d80025;
+            
+            /* UI Colors */
+            --text-dark: #1e293b;
+            --bg-light: #f8fafc;
+            --bg-orange-light: #FFF9F5;
+            --border-color: #fdeee7;
+        }
+        body {
+            font-family: 'Inter', sans-serif;
+            color: var(--text-dark);
+            background-color: var(--bg-orange-light);
+            scroll-behavior: smooth;
+        }
+        
+        .highlight-line {
+            height: 4px;
+            width: 80px;
+            background-color: var(--primary-blue);
+            margin: 0.5rem 0 0;
+        }
+        .highlight-line-center {
+            margin: 0.5rem auto 0;
+        }
+
+        .section-card {
+            background-color: white;
+            border-radius: 1.5rem;
+            border: 2px solid var(--border-color);
+            box-shadow: 0 10px 15px -3px rgb(0 0 0 / 0.05), 0 4px 6px -4px rgb(0 0 0 / 0.05);
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+        .section-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 20px 25px -5px rgba(218, 114, 63, 0.1), 0 8px 10px -6px rgba(218, 114, 63, 0.1);
+        }
+
+        /* --- ESTILOS FLIP CARD --- */
+        .flip-card {
+            background-color: transparent;
+            height: 320px;
+            perspective: 1000px;
+            cursor: pointer;
+        }
+
+        .flip-card-inner {
+            position: relative;
+            width: 100%;
+            height: 100%;
+            text-align: center;
+            transition: transform 0.6s;
+            transform-style: preserve-3d;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+            border-radius: 1.5rem;
+        }
+
+        .flip-card:hover .flip-card-inner {
+            transform: rotateY(180deg);
+        }
+        
+        .flip-card.flipped .flip-card-inner {
+             transform: rotateY(180deg);
+        }
+
+        .flip-card-front, .flip-card-back {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            -webkit-backface-visibility: hidden;
+            backface-visibility: hidden;
+            border-radius: 1.5rem;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            padding: 1.5rem;
+        }
+
+        .flip-card-front {
+            background-color: white;
+            color: var(--text-dark);
+            border: 2px solid var(--border-color);
+            position: absolute;
+            z-index: 2;
+        }
+
+        .flip-card-back {
+            background-color: var(--primary-blue);
+            color: white;
+            transform: rotateY(180deg);
+            border: 2px solid var(--primary-blue);
+            text-align: center;
+            z-index: 1;
+        }
+        
+        .flip-card-back p {
+            font-size: 0.95rem;
+            line-height: 1.5;
+        }
+
+        /* Botón de info dentro de la tarjeta */
+        .info-indicator {
+            position: absolute;
+            bottom: 15px;
+            right: 15px;
+            background-color: var(--primary-orange);
+            color: white;
+            width: 36px;
+            height: 36px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            font-size: 1.2rem;
+            z-index: 20;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.2);
+            transition: transform 0.2s, background-color 0.2s;
+            cursor: pointer;
+            border: 2px solid white;
+        }
+        .info-indicator:hover { 
+            transform: scale(1.1); 
+            background-color: #c05621;
+        }
+
+        /* Modal & Chat */
+        .modal, #chat-window { transition: opacity 0.3s ease, transform 0.3s ease; }
+        .modal .modal-content { 
+            transition: transform 0.3s ease;
+            border: 3px solid var(--primary-orange);
+            box-shadow: 0 10px 25px -5px rgba(218, 114, 63, 0.3);
+        }
+        #chat-window.hidden { opacity: 0; transform: translateY(20px); pointer-events: none; }
+        .user-message { background-color: var(--primary-orange); color: white; }
+        .ai-message { background-color: #e2e8f0; color: var(--text-dark); }
+        
+        @keyframes pulse {
+            0% { transform: scale(1); box-shadow: 0 0 0 0 rgba(218, 114, 63, 0.4); }
+            70% { transform: scale(1); box-shadow: 0 0 0 10px rgba(218, 114, 63, 0); }
+            100% { transform: scale(1); box-shadow: 0 0 0 0 rgba(218, 114, 63, 0); }
+        }
+        .pulse-button { animation: pulse 2.5s infinite; }
+        
+        .info-button {
+           display: inline-flex;
+           background-color: white;
+           color: var(--primary-blue);
+           width: 36px;
+           height: 36px;
+           border-radius: 50%;
+           align-items: center;
+           justify-content: center;
+           font-weight: bold;
+           cursor: pointer;
+           border: 1px solid #e2e8f0;
+           box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+           transition: transform 0.2s;
+        }
+        .info-button:hover {
+            background-color: #f0f9ff;
+            transform: scale(1.1);
+        }
+    </style>
+</head>
+<body class="antialiased">
+
+    <!-- Botón flotante de Índice/Inicio -->
+    <a href="index.html" class="fixed top-4 left-4 z-50 p-3 rounded-xl shadow-xl font-bold transition-all duration-300 hover:scale-[1.03] active:scale-95 text-white flex items-center space-x-1 sm:space-x-2" style="background-color: var(--primary-blue); border: 2px solid white;">
+        <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" viewBox="0 0 20 20" fill="currentColor">
+            <path d="M10.707 2.293a1 1 0 00-1.414 0l-7 7a1 1 0 001.414 1.414L4 10.414V17a1 1 0 001 1h2a1 1 0 001-1v-2a1 1 0 011-1h2a1 1 0 011 1v2a1 1 0 001 1h2a1 1 0 001-1v-6.586l.293.293a1 1 0 001.414-1.414l-7-7z" />
+        </svg>
+        <span class="hidden sm:inline text-sm">Índice</span>
+    </a>
+
+    <!-- Header Section -->
+    <div id="top" class="bg-white shadow-sm">
+        <header class="text-center py-8">
+            <div class="container mx-auto px-4">
+                 <!-- Logo ANSV -->
+                 <img src="https://i.imgur.com/pcF6qAc.png" alt="Logo Movilidad Sostenible" class="h-32 md:h-36 w-auto object-contain mx-auto mb-6" onerror="this.onerror=null; this.src='https://placehold.co/100x80/003189/ffffff?text=ANSV';"/>
+                
+                <h1 class="text-3xl md:text-4xl font-black tracking-tight" style="color: var(--primary-blue);">
+                    Ley 2486 de 2025: VELMPU
+                </h1>
+                <p class="mt-2 text-xl md:text-2xl font-bold text-slate-800">Guía rápida para la movilidad eléctrica personal</p>
+                <div class="highlight-line highlight-line-center" style="background-color: var(--primary-orange);"></div>
+                
+                <!-- Botón de Definición VELMPU -->
+                <div class="mt-6 flex justify-center">
+                    <button id="velmpu-def-btn" class="pulse-button flex items-center gap-2 bg-orange-100 text-orange-800 font-bold py-2 px-6 rounded-full border-2 border-orange-200 hover:bg-orange-200 transition-colors">
+                        <!-- Icono Moto Eléctrica -->
+                        <img src="https://img.icons8.com/fluency/48/motorcycle.png" class="h-6 w-6" alt="Icono VELMPU" onerror="this.onerror=null; this.src='https://placehold.co/24x24/orange/white?text=V';"/>
+                        ¿Qué significa VELMPU?
+                    </button>
+                </div>
+            </div>
+        </header>
+    </div>
+
+    <!-- Main Content Area -->
+    <div class="container mx-auto p-4 sm:p-6 md:p-8 max-w-5xl">
+        <main class="space-y-10 mt-8">
+            
+            <section class="section-card p-6 md:p-8">
+                <div class="text-left mb-6">
+                    <h2 class="text-3xl font-bold text-slate-900">¿A quiénes aplica?</h2>
+                    <div class="highlight-line"></div>
+                    <p class="text-sm text-slate-400 mt-2 italic">(Pasa el cursor o toca las tarjetas para ver el detalle)</p>
+                </div>
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                    <!-- Card 1 -->
+                    <div class="flip-card">
+                        <div class="flip-card-inner">
+                            <div class="flip-card-front">
+                                <img src="https://img.icons8.com/plasticine/100/kick-scooter.png" alt="Patineta eléctrica" class="h-20 w-20 mb-4"/>
+                                <h3 class="text-xl font-bold" style="color: var(--primary-blue);">Uso individual</h3>
+                            </div>
+                            <div class="flip-card-back">
+                                <p class="text-lg">Diseñados para <strong class="text-orange-200">una sola persona</strong>.</p>
+                                <p class="text-base mt-2 text-slate-100">No están permitidos los acompañantes por motivos de estabilidad y seguridad técnica.</p>
+                            </div>
+                        </div>
+                    </div>
+                    <!-- Card 2: Motor Eléctrico -->
+                    <div class="flip-card">
+                        <div class="flip-card-inner">
+                            <div class="flip-card-front">
+                                <img src="https://img.icons8.com/fluency/96/lightning-bolt.png" alt="Motor Eléctrico" class="h-20 w-20 mb-4"/>
+                                <h3 class="text-xl font-bold" style="color: var(--primary-blue);">Motor eléctrico</h3>
+                            </div>
+                            <div class="flip-card-back px-4">
+                                <p class="text-xl font-bold mb-2 text-orange-200">Potencia máx: 1000W</p>
+                                <p class="text-sm text-white leading-relaxed text-justify">La potencia máxima de <strong>1000W</strong> está pensada para ofrecer un equilibrio perfecto entre la eficiencia energética para la ciudad y un rendimiento adecuado, sin llegar a las velocidades de vehículos más grandes.</p>
+                            </div>
+                        </div>
+                    </div>
+                    <!-- Card 3 -->
+                    <div class="flip-card">
+                        <div class="flip-card-inner">
+                            <div class="flip-card-front">
+                                <img src="https://i.imgur.com/CUg6MKB.jpeg" alt="Bicicleta Eléctrica" class="h-20 w-20 mb-4" onerror="this.onerror=null; this.src='https://placehold.co/96x96/blue/white?text=Bici+Elec';"/>
+                                <h3 class="text-xl font-bold" style="color: var(--primary-blue);">Incluye vehículos</h3>
+                            </div>
+                            <div class="flip-card-back">
+                                <p class="text-lg mb-2"><strong class="text-orange-200">Bicicletas asistidas y patinetas</strong></p>
+                                <p class="text-base text-slate-100">Todo dispositivo impulsado exclusivamente por energía eléctrica que cumpla con el peso y potencia de la norma.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+            
+            <section class="section-card p-6 md:p-8">
+                <div class="text-left mb-6">
+                    <h2 class="text-3xl font-bold text-slate-900">Normas clave</h2>
+                    <div class="highlight-line"></div>
+                </div>
+                 <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+                    <!-- Norm 1 -->
+                    <div class="flip-card">
+                        <div class="flip-card-inner">
+                            <div class="flip-card-front">
+                                <img src="https://i.imgur.com/VjzybcU.jpeg" alt="Edad Mínima" class="h-16 w-16 mb-4 rounded-full object-cover" onerror="this.onerror=null; this.src='https://placehold.co/64x64/orange/white?text=Edad';"/>
+                                <h4 class="font-bold text-lg" style="color: var(--primary-blue);">Edad mínima</h4>
+                            </div>
+                            <div class="flip-card-back">
+                                <p><strong class="text-orange-200 block text-2xl mb-2">16 años</strong> en vías públicas.</p>
+                                <p class="text-sm">Menores de <strong class="text-orange-200">12 a 16 años</strong> solo pueden circular por la ciclo-infraestructura y acompañados.</p>
+                            </div>
+                        </div>
+                    </div>
+                    <!-- Norm 2 -->
+                    <div class="flip-card">
+                        <div class="flip-card-inner">
+                            <div class="flip-card-front">
+                                <img src="https://img.icons8.com/dusk/64/road.png" alt="Vías permitidas" class="h-16 w-16 mb-4" onerror="this.onerror=null; this.src='https://placehold.co/64x64/grey/white?text=Vias';"/>
+                                <h4 class="font-bold text-lg" style="color: var(--primary-blue);">Circulación</h4>
+                            </div>
+                            <div class="flip-card-back text-left px-4 flex flex-col justify-center">
+                                <ul class="text-sm space-y-2 text-white">
+                                    <li>✓ <strong>Ciclo-infraestructura</strong></li>
+                                    <li>✓ <strong>Carril derecho</strong> (si no hay ciclo-ruta)</li>
+                                    <li class="mt-2 text-red-200 bg-red-900/30 p-1 rounded">✗ <strong>PROHIBIDO</strong> en andenes y zonas exclusivas para peatones.</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                    <!-- Norm 3 -->
+                    <div class="flip-card">
+                        <div class="flip-card-inner">
+                            <div class="flip-card-front">
+                                <img src="https://i.imgur.com/9JB8SxT.jpeg" alt="Velocidad" class="h-16 w-16 mb-4 rounded-full object-cover" onerror="this.onerror=null; this.src='https://placehold.co/64x64/orange/white?text=Velocidad';"/>
+                                <h4 class="font-bold text-lg" style="color: var(--primary-blue);">Velocidad máx.</h4>
+                            </div>
+                            <div class="flip-card-back">
+                                <div class="mb-4">
+                                    <strong class="text-orange-200 text-3xl">25 km/h</strong>
+                                    <p class="text-sm">en ciclorrutas</p>
+                                </div>
+                                <div>
+                                    <strong class="text-orange-200 text-3xl">40 km/h</strong>
+                                    <p class="text-sm">en carril vehicular</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <!-- Norm 4: Equipamiento -->
+                    <div class="flip-card">
+                        <div class="flip-card-inner">
+                            <div class="flip-card-front">
+                                <img src="https://i.imgur.com/Sb1KoYd.jpeg" alt="Equipamiento" class="h-16 w-16 mb-4 rounded-full object-cover" onerror="this.onerror=null; this.src='https://placehold.co/64x64/orange/white?text=Casco';"/>
+                                <h4 class="font-bold text-lg" style="color: var(--primary-blue);">Equipamiento</h4>
+                            </div>
+                            <div class="flip-card-back text-left px-4 flex flex-col justify-center">
+                                <!-- Grid de iconos mejorado -->
+                                <div class="grid grid-cols-3 gap-2 mb-3 text-center">
+                                    <div class="flex flex-col items-center">
+                                        <!-- ICONO CASCO ACTUALIZADO: MISMO QUE LA PARTE FRONTAL -->
+                                        <img src="https://i.imgur.com/Sb1KoYd.jpeg" class="h-8 w-8 mb-1 rounded-full object-cover" onerror="this.onerror=null; this.src='https://placehold.co/32x32/white/blue?text=C';"/>
+                                        <span class="text-xs text-white">Casco</span>
+                                    </div>
+                                    <div class="flex flex-col items-center">
+                                        <!-- ICONO REFLECTIVOS ACTUALIZADO: IMGUR -->
+                                        <img src="https://imgur.com/IbCGyGF.png" class="h-8 w-8 mb-1" onerror="this.onerror=null; this.src='https://placehold.co/32x32/white/blue?text=R';"/>
+                                        <span class="text-xs text-white">Reflectivos</span>
+                                    </div>
+                                    <div class="flex flex-col items-center">
+                                        <img src="https://img.icons8.com/fluency/48/light.png" class="h-8 w-8 mb-1" onerror="this.onerror=null; this.src='https://placehold.co/32x32/white/blue?text=L';"/>
+                                        <span class="text-xs text-white">Luces</span>
+                                    </div>
+                                </div>
+                                <p class="text-xs text-white italic leading-tight text-justify bg-white/10 p-2 rounded">El uso constante de estos elementos es la principal barrera de seguridad activa y pasiva.</p>
+                            </div>
+                        </div>
+                    </div>
+                 </div>
+            </section>
+            
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-8 items-stretch">
+                
+                <section class="section-card p-6 md:p-8 flex flex-col">
+                     <div class="flex-shrink-0">
+                        <h2 class="text-3xl font-bold text-slate-900">Sanciones y multas</h2>
+                        <div class="highlight-line"></div>
+                    </div>
+                    <div class="bg-red-50 text-center border border-red-200 p-4 rounded-xl my-4">
+                        <p class="font-bold text-red-800">Multa general</p>
+                        <p class="text-4xl font-black" style="color: var(--accent-red);">6 SMLDV</p>
+                    </div>
+                    
+                    <!-- Sanctions List -->
+                    <ul id="sanctions-list" class="space-y-2 flex-grow">
+                        <!-- ICONO CASCO ACTUALIZADO -->
+                        <li class="flex items-center p-3 rounded-lg hover:bg-red-50 cursor-pointer transition-colors border" 
+                            data-title="No usar casco" 
+                            data-icon="https://imgur.com/8KHJ6Lp.png" 
+                            data-impact="un accidente sin casco puede causar <strong>incapacidades prolongadas</strong>, afectando la productividad y elevando los costos de pólizas de la empresa. Refleja un fallo en la cultura de autocuidado." 
+                            data-control="implementar políticas de seguridad vial que exijan el casco. Realizar <strong>campañas de concienciación</strong> y ofrecer incentivos para la compra de Elementos de Protección Personal (EPP).">
+                            <span class="font-bold text-red-600 mr-3">✗</span><span class="flex-1">No usar casco</span>
+                            <span class="ml-auto bg-red-100 text-red-800 text-[10px] font-bold uppercase tracking-wide px-2 py-1 rounded-full">Inmovilización</span>
+                        </li>
+                        
+                        <li class="flex items-center p-3 rounded-lg hover:bg-red-50 cursor-pointer transition-colors border" 
+                            data-title="Conducir bajo efectos de alcohol o drogas" 
+                            data-icon="https://img.icons8.com/fluency/96/beer.png" 
+                            data-impact="causa de <strong>despido y potencial responsable de accidentes fatales</strong>. Implica un riesgo legal y reputacional inmenso para la empresa." 
+                            data-control="política de <strong>cero tolerancia</strong>. Realizar pruebas aleatorias (dentro del marco legal) y campañas de prevención sobre los riesgos del consumo.">
+                            <span class="font-bold text-red-600 mr-3">✗</span><span class="flex-1">Conducir bajo efectos</span>
+                            <span class="ml-auto bg-red-100 text-red-800 text-[10px] font-bold uppercase tracking-wide px-2 py-1 rounded-full">Inmovilización</span>
+                        </li>
+                        
+                        <li class="flex items-center p-3 rounded-lg hover:bg-red-50 cursor-pointer transition-colors border" 
+                            data-title="Llevar pasajeros" 
+                            data-icon="https://img.icons8.com/fluency/96/user-group-man-man.png" 
+                            data-impact="aumenta exponencialmente el riesgo. La empresa podría ser <strong>corresponsable en un accidente laboral</strong>, enfrentando implicaciones legales y reputacionales." 
+                            data-control="prohibir explícitamente el <strong>transporte de pasajeros en VELMPU</strong> durante trayectos laborales en el reglamento interno y políticas de movilidad.">
+                            <span class="font-bold text-red-600 mr-3">✗</span><span class="flex-1">Llevar pasajeros</span>
+                        </li>
+                        
+                        <li class="flex items-center p-3 rounded-lg hover:bg-red-50 cursor-pointer transition-colors border" 
+                            data-title="Exceder velocidad" 
+                            data-icon="https://img.icons8.com/fluency/96/speed.png" 
+                            data-impact="daña la imagen corporativa y aumenta la probabilidad de siniestros que afectan los <strong>indicadores de accidentalidad</strong> de la empresa." 
+                            data-control="fomentar una cultura de <strong>conducción defensiva</strong>. Usar apps de telemetría para monitorear viajes corporativos y promover el respeto por los límites.">
+                            <span class="font-bold text-red-600 mr-3">✗</span><span class="flex-1">Exceder velocidad</span>
+                        </li>
+                        
+                        <li class="flex items-center p-3 rounded-lg hover:bg-red-50 cursor-pointer transition-colors border" 
+                            data-title="Circular por andenes" 
+                            data-icon="https://img.icons8.com/fluency/96/walking.png" 
+                            data-impact="genera riesgo de <strong>atropello a peatones</strong>, lo que puede derivar en demandas. Afecta negativamente la reputación de la compañía como un actor vial responsable." 
+                            data-control="capacitar al personal sobre las <strong>normas y zonas permitidas</strong>, enfatizando el respeto por los espacios peatonales como un valor corporativo.">
+                            <span class="font-bold text-red-600 mr-3">✗</span><span class="flex-1">Circular por andenes</span>
+                        </li>
+                    </ul>
+                </section>
+
+                <section class="section-card p-6 md:p-8 text-center flex flex-col">
+                    <h2 class="text-2xl font-bold text-slate-900 mb-4 flex-shrink-0">Tus derechos</h2>
+                    <div class="space-y-4 flex flex-col flex-grow justify-center">
+                        <div class="bg-blue-50 p-4 rounded-xl border border-blue-200 flex-grow flex flex-col justify-center items-center">
+                            <!-- ICONO ACTUALIZADO: PRELACIÓN -->
+                            <img src="https://imgur.com/JsaHlZI.png" alt="Prelación" class="h-16 w-16 mb-2" onerror="this.onerror=null; this.src='https://placehold.co/64x64/blue/white?text=Paso';"/>
+                            <h4 class="font-bold text-lg" style="color: var(--primary-blue);">Prelación en la vía</h4>
+                            <p class="text-base text-slate-600 mb-2">Los demás vehículos deben darte prioridad.</p>
+                            <button class="info-button pulse-button" data-title="Sobre la prelación en vía" data-info="Este derecho te reconoce como un <strong>actor vial prioritario</strong> junto a peatones y ciclistas. Significa que en intersecciones no señalizadas y otros escenarios, los vehículos más grandes deben cederte el paso, reconociendo tu vulnerabilidad.">+</button>
+                        </div>
+                        <div class="bg-blue-50 p-4 rounded-xl border border-blue-200 flex-grow flex flex-col justify-center items-center">
+                            <!-- ICONO ACTUALIZADO: REGLA PARA DISTANCIA -->
+                            <img src="https://img.icons8.com/fluency/96/ruler.png" alt="Distancia 1.5m" class="h-16 w-16 mb-2" onerror="this.onerror=null; this.src='https://placehold.co/64x64/blue/white?text=1.5m';"/>
+                            <h4 class="font-bold text-lg" style="color: var(--primary-blue);">Distancia segura</h4>
+                            <p class="text-base text-slate-600 mb-2">Al adelantar, deben mantener <strong class="font-black">1.50m</strong>.</p>
+                            <!-- ICONO MODAL DINÁMICO: https://imgur.com/c5Ej0zu -->
+                            <button class="info-button pulse-button" 
+                                    data-title="Importancia del 1.50m" 
+                                    data-info="La distancia de <strong>1.50 metros</strong> al adelantar no es arbitraria. Crea una 'burbuja' de seguridad que te protege de ráfagas de viento, movimientos inesperados del vehículo y te da espacio para maniobrar si encuentras un obstáculo en la vía."
+                                    data-icon="https://imgur.com/c5Ej0zu.png">+</button>
+                        </div>
+                    </div>
+                </section>
+            </div>
+            
+            <section class="section-card p-6 md:p-8" style="background-color: #FFF9F5;">
+                 <div class="text-left">
+                    <h2 class="text-3xl font-bold text-slate-900">Beneficios</h2>
+                    <div class="highlight-line"></div>
+                </div>
+                <ul class="grid grid-cols-1 md:grid-cols-3 gap-6 text-left text-base mt-6">
+                    <li class="flex items-start p-4 rounded-xl bg-white border border-slate-100 shadow-sm"><span class="text-yellow-500 mr-3 mt-1 font-bold text-2xl">✓</span><div><strong class="font-bold" style="color: var(--primary-orange);">¡Sin trámites!</strong><br><span class="text-sm text-slate-600">NO necesitas Matrícula, SOAT ni Licencia.</span></div></li>
+                    <li class="flex items-start p-4 rounded-xl bg-white border border-slate-100 shadow-sm"><span class="text-yellow-500 mr-3 mt-1 font-bold text-2xl">✓</span><div><strong class="font-bold" style="color: var(--primary-orange);">Promoción</strong><br><span class="text-sm text-slate-600">Se impulsará su uso con campañas y beneficios.</span></div></li>
+                    <li class="flex items-start p-4 rounded-xl bg-white border border-slate-100 shadow-sm"><span class="text-yellow-500 mr-3 mt-1 font-bold text-2xl">✓</span><div><strong class="font-bold" style="color: var(--primary-orange);">Más económicos</strong><br><span class="text-sm text-slate-600">Se buscará reducir impuestos de importación.</span></div></li>
+                </ul>
+            </section>
+        </main>
+
+        <!-- ZONA DE ACCIONES: Documentación y Navegación -->
+        <div class="mt-12 py-8 border-t border-slate-200 text-center bg-white rounded-2xl shadow-sm mx-auto max-w-4xl px-4">
+            <h3 class="text-xl font-bold text-slate-800 mb-6">Documentación y navegación</h3>
+            <div class="flex flex-col sm:flex-row justify-center items-center gap-4">
+                
+                <!-- Botón Consultar Ley Original -->
+                <a href="https://www.suin-juriscol.gov.co/viewDocument.asp?ruta=Leyes/30055263" target="_blank" rel="noopener noreferrer" class="flex items-center justify-center gap-2 text-white font-bold py-3 px-8 rounded-xl shadow-lg transition-transform hover:scale-105 active:scale-95 w-full sm:w-auto" style="background-color: var(--primary-orange);">
+                    <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 10v6m0 0l-3-3m3 3l3-3m2 8H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
+                    </svg>
+                    Consultar ley original
+                </a>
+
+                <!-- Botón Volver al Índice -->
+                <a href="index.html" class="flex items-center justify-center gap-2 text-slate-700 font-bold py-3 px-8 rounded-xl border-2 border-slate-200 hover:bg-slate-50 hover:border-slate-300 transition-colors w-full sm:w-auto">
+                    <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6" />
+                    </svg>
+                    Volver al Índice
+                </a>
+
+            </div>
+        </div>
+
+        <!-- Footer Corporativo Estándar -->
+        <footer class="mt-8 text-center text-slate-500 px-4 pb-8">
+            <div class="border-t-2 border-slate-200 pt-8 flex flex-col items-center gap-6">
+                
+                <!-- Bloque de Créditos y Contrato -->
+                <div class="flex flex-col gap-1 items-center max-w-2xl">
+                    <p class="font-extrabold text-lg uppercase tracking-wide mb-1" style="color: var(--primary-orange);">
+                        Agencia Nacional de Seguridad Vial (ANSV)
+                    </p>
+                    <p class="font-semibold text-slate-700 text-sm">
+                        Derechos Reservados
+                    </p>
+                    <p class="text-sm font-medium text-slate-500 mt-1">
+                        Contrato de Prestación de Servicios PA 461 de 2024
+                    </p>
+                </div>
+
+                <!-- Ejecutado por: Institución Centro de Conocimiento Alejandría -->
+                <div class="flex flex-col items-center gap-3 mt-2 p-4 bg-white rounded-xl shadow-sm border border-slate-100">
+                    <span class="text-[10px] uppercase tracking-widest text-slate-400 font-bold">Ejecutado por</span>
+                    <div class="flex flex-col md:flex-row items-center justify-center gap-4">
+                        <img src="https://i.imgur.com/RNJUE3k.png" alt="Logo Institución Centro de Conocimiento Alejandría" class="h-14 w-auto object-contain transition-transform hover:scale-105" />
+                        <span class="text-sm font-bold text-slate-800 border-l-0 md:border-l-2 border-slate-200 pl-0 md:pl-4">Institución Centro de Conocimiento Alejandría</span>
+                    </div>
+                </div>
+
+                <!-- Firma Diseño -->
+                <div class="mt-4">
+                    <p class="text-[10px] text-slate-400 font-medium tracking-[0.3em] opacity-60 hover:opacity-100 transition-opacity">
+                        DISEÑO POR NEO
+                    </p>
+                </div>
+            </div>
+        </footer>
+    </div>
+
+    <!-- Modals & Chatbot -->
+    
+    <!-- Sanction Modal (ESTILIZADO CON ICONOS DINÁMICOS Y COLORES) -->
+    <div id="sanction-modal" class="modal fixed inset-0 bg-black bg-opacity-60 flex items-center justify-center p-4 z-50 opacity-0 pointer-events-none">
+        <div class="modal-content bg-white rounded-2xl shadow-2xl w-full max-w-lg mx-auto transform scale-95">
+            <div class="p-6">
+                <!-- Cabecera del modal -->
+                <div class="flex justify-between items-start mb-6">
+                    <div class="flex items-center gap-3">
+                        <div class="bg-red-100 p-2 rounded-full">
+                            <img id="sanction-modal-icon" src="" class="h-8 w-8" alt="Icono sanción"/>
+                        </div>
+                        <h3 id="sanction-modal-title" class="text-xl font-bold" style="color: var(--primary-orange);"></h3>
+                    </div>
+                    <button class="modal-close text-slate-400 hover:text-slate-800 transition-colors text-2xl">&times;</button>
+                </div>
+                
+                <!-- Cuerpo del modal -->
+                <div class="space-y-4 text-sm">
+                    <!-- Impacto (Rojo) -->
+                    <div class="bg-red-50 p-4 rounded-xl border border-red-200">
+                        <div class="flex items-center gap-2 mb-2">
+                            <img src="https://img.icons8.com/fluency/48/high-priority.png" class="h-6 w-6" alt="Alerta"/>
+                            <h4 class="font-bold text-red-800 text-base">Impacto empresarial:</h4>
+                        </div>
+                        <!-- IMPORTANTE: innerHTML para permitir negrita -->
+                        <p id="sanction-modal-impact" class="text-slate-700 leading-relaxed text-base pl-8"></p>
+                    </div>
+                    
+                    <!-- Control (Azul) -->
+                    <div class="bg-blue-50 p-4 rounded-xl border border-blue-200">
+                        <div class="flex items-center gap-2 mb-2">
+                            <!-- ICONO CAMBIADO: Opciones de mejora (Mano STOP/Control) -->
+                            <img src="https://imgur.com/H7S6KDq.png" class="h-6 w-6" alt="Control" onerror="this.onerror=null; this.src='https://img.icons8.com/fluency/48/stop-gesture.png';"/>
+                            <h4 class="font-bold text-blue-800 text-base">Medidas de control:</h4>
+                        </div>
+                        <!-- IMPORTANTE: innerHTML para permitir negrita -->
+                        <p id="sanction-modal-control" class="text-slate-700 leading-relaxed text-base pl-8"></p>
+                    </div>
+                </div>
+            </div>
+             <div class="bg-slate-50 px-6 py-4 text-right rounded-b-2xl border-t border-slate-100">
+                <button class="modal-close-btn bg-slate-200 text-slate-700 font-bold py-2 px-6 rounded-lg hover:bg-slate-300 transition-colors">Cerrar</button>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Info Modal (VELMPU y General) -->
+    <div id="info-modal" class="modal fixed inset-0 bg-black bg-opacity-60 flex items-center justify-center p-4 z-50 opacity-0 pointer-events-none">
+        <div class="modal-content bg-white rounded-2xl shadow-2xl w-full max-w-md mx-auto transform scale-95">
+            <div class="p-6">
+                <div class="flex justify-between items-start">
+                    <h3 id="info-modal-title" class="text-xl font-bold" style="color: var(--primary-blue);"></h3>
+                    <button class="modal-close text-slate-400 hover:text-slate-800 transition-colors text-2xl">&times;</button>
+                </div>
+                <!-- Contenedor con icono y estilo mejorado -->
+                <div class="mt-6 flex flex-col items-center gap-4">
+                     <div class="bg-orange-100 p-3 rounded-full">
+                        <!-- Icono Dinámico (se cambia por JS) -->
+                        <img id="info-modal-icon" src="https://img.icons8.com/fluency/96/info.png" class="h-16 w-16" alt="Icono Info"/>
+                     </div>
+                     <div class="bg-orange-50 p-5 rounded-xl border border-orange-100 w-full shadow-sm">
+                        <!-- IMPORTANTE: innerHTML para permitir negrita -->
+                        <p id="info-modal-text" class="text-slate-700 text-base leading-relaxed text-justify"></p>
+                     </div>
+                </div>
+            </div>
+             <div class="bg-slate-50 px-6 py-4 text-right rounded-b-2xl border-t border-slate-100">
+                <button class="modal-close-btn bg-slate-200 text-slate-700 font-bold py-2 px-6 rounded-lg hover:bg-slate-300 transition-colors">Entendido</button>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Chatbot FAB -->
+    <button id="chat-fab" class="fixed bottom-6 right-6 text-white rounded-full p-4 shadow-lg transition-transform hover:scale-110 z-40" style="background-color: var(--primary-orange);">
+        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22a10 10 0 0 0 10-10c0-5.52-4.48-10-10-10S2 6.48 2 12c0 2.45 1.11 4.7 2.86 6.34.03.03.06.06.09.09l1.72 1.72c.58.58 1.52.58 2.1 0l1.4-1.4c.58-.58.58-1.52 0-2.1l-1.4-1.4c-.58-.58-1.52-.58-2.1 0L5.5 16.51c-1.28-1.3-2-3.07-2-4.93 0-3.87 3.13-7 7-7s7 3.13 7 7-3.13 7-7 7a6.96 6.96 0 0 1-2.92-.68"/><path d="m16 9-2.5 2.5"/><path d="m13.5 11.5 2.5 2.5"/><circle cx="12" cy="12" r="10"/></svg>
+    </button>
+    
+    <!-- Chatbot Window -->
+    <div id="chat-window" class="hidden fixed bottom-24 right-6 w-full max-w-sm bg-white rounded-xl shadow-2xl flex flex-col h-[70vh] max-h-[500px] z-40">
+        <div class="p-4 border-b bg-slate-100 rounded-t-xl">
+            <div class="flex justify-between items-center">
+                <h3 class="text-lg font-bold" style="color:var(--primary-orange)">Asistente Vial-E</h3>
+                <button id="chat-close" class="text-slate-500 hover:text-slate-800 text-2xl">&times;</button>
+            </div>
+            <p class="text-sm text-slate-500">Pregúntame sobre la Ley 2486</p>
+        </div>
+        <div id="chat-messages" class="flex-1 p-4 space-y-4 overflow-y-auto bg-white flex flex-col"></div>
+        <div class="p-4 border-t bg-slate-50">
+            <div class="flex space-x-2">
+                <input type="text" id="chat-input" placeholder="Escribe tu pregunta..." class="w-full border rounded-lg px-3 py-2 focus:outline-none focus:ring-2" style="border-color: var(--border-color); --tw-ring-color: var(--primary-orange);">
+                <button id="chat-send" class="text-white rounded-lg px-4 py-2 font-semibold" style="background-color: var(--primary-orange);">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const flipCards = document.querySelectorAll('.flip-card');
+            flipCards.forEach(card => {
+                card.addEventListener('click', (e) => {
+                    // Solo girar si no se hizo clic en un botón interactivo (si hubiese alguno)
+                    if (!e.target.closest('.info-indicator') && !e.target.closest('.info-button')) {
+                         card.classList.toggle('is-flipped');
+                    }
+                });
+            });
+
+            // Configuración del Modal VELMPU (Botón header)
+            const velmpuBtn = document.getElementById('velmpu-def-btn');
+            const infoModal = document.getElementById('info-modal');
+            
+            if(velmpuBtn) {
+                velmpuBtn.addEventListener('click', () => {
+                    const title = infoModal.querySelector('#info-modal-title');
+                    const text = infoModal.querySelector('#info-modal-text');
+                    const icon = infoModal.querySelector('#info-modal-icon');
+                    
+                    title.textContent = "¿Qué significa VELMPU?";
+                    // Icono proporcionado por el usuario
+                    icon.src = "https://imgur.com/6EnPBH8.png";
+                    
+                    text.innerHTML = `<strong>Vehículos Eléctricos Livianos de Movilidad Personal y Urbana.</strong><br><br>
+                    Son medios de transporte impulsados exclusivamente por motores eléctricos, diseñados para recorrer distancias cortas en la ciudad de forma ágil y sostenible. Incluyen <strong>patinetas eléctricas, bicicletas eléctricas</strong> y otros dispositivos similares que no requieren matrícula.`;
+                    
+                    openModal(infoModal);
+                });
+            }
+
+            const setupModal = (modalId, triggerSelector, dataSetter) => {
+                const modal = document.getElementById(modalId);
+                const triggers = document.querySelectorAll(triggerSelector);
+                
+                triggers.forEach(trigger => {
+                    trigger.addEventListener('click', (e) => {
+                        e.stopPropagation();
+                        dataSetter(modal, trigger);
+                        openModal(modal);
+                    });
+                });
+                
+                modal.querySelectorAll('.modal-close, .modal-close-btn').forEach(btn => {
+                    btn.addEventListener('click', () => closeModal(modal));
+                });
+                modal.addEventListener('click', (e) => {
+                    if (e.target === modal) closeModal(modal);
+                });
+            };
+
+            const openModal = (modal) => {
+                modal.classList.remove('opacity-0', 'pointer-events-none');
+                modal.querySelector('.modal-content').classList.remove('scale-95');
+            };
+
+            const closeModal = (modal) => {
+                modal.classList.add('opacity-0', 'pointer-events-none');
+                modal.querySelector('.modal-content').classList.add('scale-95');
+            };
+
+            setupModal('sanction-modal', '#sanctions-list li', (modal, trigger) => {
+                modal.querySelector('#sanction-modal-title').textContent = trigger.dataset.title;
+                // Uso de innerHTML para negritas en impacto y control
+                modal.querySelector('#sanction-modal-impact').innerHTML = trigger.dataset.impact;
+                modal.querySelector('#sanction-modal-control').innerHTML = trigger.dataset.control;
+                
+                // Set dynamic icon
+                const iconSrc = trigger.dataset.icon;
+                const modalIcon = modal.querySelector('#sanction-modal-icon');
+                if(modalIcon && iconSrc) modalIcon.src = iconSrc;
+            });
+            
+            // Setup dinámico para info-modal
+            setupModal('info-modal', '.info-indicator, .info-button', (modal, trigger) => {
+                modal.querySelector('#info-modal-title').textContent = trigger.dataset.title;
+                modal.querySelector('#info-modal-text').innerHTML = trigger.dataset.info;
+                
+                // Icono dinámico si existe data-icon, sino el default
+                const iconSrc = trigger.dataset.icon;
+                const modalIcon = modal.querySelector('#info-modal-icon');
+                if(modalIcon) {
+                    modalIcon.src = iconSrc ? iconSrc : "https://img.icons8.com/fluency/96/info.png";
+                }
+            });
+
+            const chatFab = document.getElementById('chat-fab');
+            const chatWindow = document.getElementById('chat-window');
+            const closeChatBtn = document.getElementById('chat-close');
+            const chatMessages = document.getElementById('chat-messages');
+            const chatInput = document.getElementById('chat-input');
+            const chatSendBtn = document.getElementById('chat-send');
+
+            chatFab.addEventListener('click', () => chatWindow.classList.remove('hidden'));
+            closeChatBtn.addEventListener('click', () => chatWindow.classList.add('hidden'));
+
+            const addMessage = (text, sender) => {
+                const messageEl = document.createElement('div');
+                messageEl.className = "w-fit max-w-xs lg:max-w-sm p-3 rounded-xl " + (sender === 'user' ? 'user-message ml-auto' : 'ai-message mr-auto');
+                messageEl.textContent = text;
+                chatMessages.appendChild(messageEl);
+                chatMessages.scrollTop = chatMessages.scrollHeight;
+            };
+            
+            const getAiResponse = (message) => {
+                const m = message.toLowerCase();
+                if (m.includes('hola') || m.includes('saludos')) return '¡Hola! Soy Vial-E, tu asistente virtual sobre la Ley 2486. ¿En qué puedo ayudarte hoy?';
+                if (m.includes('casco')) return 'El uso de casco de seguridad es SIEMPRE obligatorio. No usarlo puede causar la inmovilización del vehículo. Para una empresa, esto es crítico para proteger a sus empleados y evitar incapacidades laborales.';
+                if (m.includes('velocidad')) return 'La velocidad máxima es 25 km/h en ciclorrutas y 40 km/h en vías. Las empresas deben fomentar una cultura de conducción defensiva para proteger su imagen y evitar accidentes.';
+                if (m.includes('multa') || m.includes('sancion')) return 'La multa general por infringir las normas es de 6 Salarios Mínimos Diarios Legales Vigentes (SMLDV). Faltas graves como no usar casco o conducir ebrio pueden llevar a la inmovilización del vehículo.';
+                if (m.includes('empresa') || m.includes('empresarial') || m.includes('pesv')) return 'Esta ley es clave para el Plan Estratégico de Seguridad Vial (PESV) de tu empresa. Debes capacitar a tus empleados, exigir el uso de EPP como el casco, y establecer políticas claras para prevenir accidentes que puedan ser catalogados como laborales. La correcta gestión de estos vehículos demuestra el compromiso de la empresa con la seguridad.';
+                if (m.includes('edad')) return 'La edad mínima para conducir en vías es 16 años. Entre 12 y 16 años, solo se puede circular por la ciclo-infraestructura.';
+                if (m.includes('soat') || m.includes('licencia') || m.includes('papeles')) return '¡Buenas noticias! Para estos vehículos NO se necesita Matrícula, SOAT ni Licencia de Conducción.';
+                if (m.includes('gracias') || m.includes('adios')) return '¡De nada! Si tienes más dudas, aquí estoy para ayudarte. ¡Rueda con seguridad!';
+                return 'No he entendido tu pregunta. Por favor, intenta reformularla usando palabras clave como "casco", "multas", "velocidad", "empresa", "edad" o "PESV".';
+            };
+            
+            const handleSendMessage = () => {
+                const userText = chatInput.value.trim();
+                if (!userText) return;
+                
+                addMessage(userText, 'user');
+                chatInput.value = '';
+                
+                const aiText = getAiResponse(userText);
+                setTimeout(() => {
+                      addMessage(aiText, 'ai');
+                }, 500);
+            };
+
+            chatSendBtn.addEventListener('click', handleSendMessage);
+            chatInput.addEventListener('keypress', (e) => {
+                if (e.key === 'Enter') handleSendMessage();
+            });
+
+            setTimeout(() => addMessage('¡Hola! Soy Vial-E. ¿Qué te gustaría saber sobre la Ley 2486 y su impacto en el PESV?', 'ai'), 500);
+        });
+    </script>
+</body>
+</html>

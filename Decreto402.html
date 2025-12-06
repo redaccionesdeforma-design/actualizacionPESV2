@@ -1,0 +1,465 @@
+<!DOCTYPE html>
+<html lang="es-CO">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Infografía: Decreto 402 de 2025 - Fomento al uso de la bicicleta</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;900&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            /* Palette */
+            --primary-orange: #da723f;
+            --primary-blue: #003189;
+            
+            /* UI Colors */
+            --text-dark: #1e293b;
+            --bg-light: #f8fafc;
+            --bg-orange-light: #FFF9F5; /* Fondo consistente */
+            --border-color: #fdeee7;
+        }
+        body {
+            font-family: 'Inter', sans-serif;
+            color: var(--text-dark);
+            background-color: var(--bg-orange-light);
+            scroll-behavior: smooth;
+        }
+        
+        .highlight-line {
+            height: 4px;
+            width: 80px;
+            background-color: var(--primary-blue); /* Ajustado a azul para consistencia */
+            margin: 0.5rem 0 0;
+        }
+        .highlight-line-center {
+            margin: 0.5rem auto 0;
+        }
+
+        .section-card {
+            background-color: white;
+            border-radius: 1.5rem;
+            border: 2px solid var(--border-color);
+            box-shadow: 0 10px 15px -3px rgb(0 0 0 / 0.05), 0 4px 6px -4px rgb(0 0 0 / 0.05);
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+        .section-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 20px 25px -5px rgba(218, 114, 63, 0.1), 0 8px 10px -6px rgba(218, 114, 63, 0.1);
+        }
+        
+        /* Modal & Chat */
+        .modal, #chat-window { transition: opacity 0.3s ease, transform 0.3s ease; }
+        .modal .modal-content { 
+            transition: transform 0.3s ease;
+            border: 3px solid var(--primary-orange);
+            box-shadow: 0 10px 25px -5px rgba(218, 114, 63, 0.3);
+        }
+        #chat-window.hidden { opacity: 0; transform: translateY(20px); pointer-events: none; }
+        .user-message { background-color: var(--primary-orange); color: white; }
+        .ai-message { background-color: #e2e8f0; color: var(--text-dark); }
+        
+        @keyframes pulse {
+            0% { transform: scale(1); box-shadow: 0 0 0 0 rgba(218, 114, 63, 0.4); }
+            70% { transform: scale(1); box-shadow: 0 0 0 10px rgba(218, 114, 63, 0); }
+            100% { transform: scale(1); box-shadow: 0 0 0 0 rgba(218, 114, 63, 0); }
+        }
+        .pulse-button { animation: pulse 2.5s infinite; }
+
+        /* --- ESTILOS FLIP CARD (Estandarizados) --- */
+        .flip-card {
+            background-color: transparent;
+            height: 300px; /* Altura ajustada */
+            perspective: 1000px;
+            cursor: pointer;
+        }
+
+        .flip-card-inner {
+            position: relative;
+            width: 100%;
+            height: 100%;
+            text-align: center;
+            transition: transform 0.6s;
+            transform-style: preserve-3d;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+            border-radius: 1.5rem;
+        }
+
+        .flip-card:hover .flip-card-inner {
+            transform: rotateY(180deg);
+        }
+
+        .flip-card-front, .flip-card-back {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            -webkit-backface-visibility: hidden;
+            backface-visibility: hidden;
+            border-radius: 1.5rem;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            padding: 1.5rem;
+        }
+
+        .flip-card-front {
+            background-color: white;
+            color: var(--text-dark);
+            border: 2px solid var(--border-color);
+        }
+
+        .flip-card-back {
+            background-color: var(--primary-blue);
+            color: white;
+            transform: rotateY(180deg);
+            border: 2px solid var(--primary-blue);
+            text-align: left;
+        }
+        
+        .flip-card-back ul li {
+            margin-bottom: 0.5rem;
+        }
+    </style>
+</head>
+<body class="antialiased">
+
+    <!-- Botón flotante de Índice/Inicio -->
+    <a href="index.html" class="fixed top-4 left-4 z-50 p-3 rounded-xl shadow-xl font-bold transition-all duration-300 hover:scale-[1.03] active:scale-95 text-white flex items-center space-x-1 sm:space-x-2" style="background-color: var(--primary-blue); border: 2px solid white;">
+        <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" viewBox="0 0 20 20" fill="currentColor">
+            <path d="M10.707 2.293a1 1 0 00-1.414 0l-7 7a1 1 0 001.414 1.414L4 10.414V17a1 1 0 001 1h2a1 1 0 001-1v-2a1 1 0 011-1h2a1 1 0 011 1v2a1 1 0 001 1h2a1 1 0 001-1v-6.586l.293.293a1 1 0 001.414-1.414l-7-7z" />
+        </svg>
+        <span class="hidden sm:inline text-sm">Índice</span>
+    </a>
+
+    <!-- Header Section -->
+    <div id="top" class="bg-white shadow-sm">
+        <header class="text-center py-8">
+            <div class="container mx-auto px-4">
+                 <!-- Logo ANSV Estandarizado -->
+                 <img src="https://i.imgur.com/O4SoFPn.png" alt="Logo Seguridad Vial" class="h-32 md:h-36 w-auto object-contain mx-auto mb-4" onerror="this.onerror=null; this.src='https://placehold.co/100x80/003189/ffffff?text=ANSV';"/>
+                
+                <h1 class="text-3xl md:text-4xl font-black tracking-tight" style="color: var(--primary-blue);">
+                    ¡Colombia pedalea!
+                </h1>
+                <p class="mt-2 text-xl md:text-2xl font-bold text-slate-800">Conoce el "Programa Nacional de Fomento al Uso de la Bicicleta" (PFUB)</p>
+                <div class="highlight-line highlight-line-center" style="background-color: var(--primary-orange);"></div>
+                <p class="mt-4 text-sm font-semibold text-orange-800 bg-orange-100 rounded-full py-1.5 px-5 inline-block">Decreto 402 del 1 de abril de 2025</p>
+            </div>
+        </header>
+    </div>
+
+    <!-- Main Content Area -->
+    <div class="container mx-auto p-4 sm:p-6 md:p-8 max-w-5xl">
+        <main class="space-y-10 mt-8">
+            
+            <!-- Objective Section -->
+            <section class="section-card p-6 md:p-8 text-center">
+                <img src="https://i.imgur.com/QPdM141.jpeg" class="h-24 w-24 mx-auto mb-4 rounded-full object-cover" onerror="this.onerror=null; this.src='https://placehold.co/96x96/orange/white?text=Objetivo';"/>
+                <h2 class="text-2xl font-bold text-slate-900">Objetivo principal del programa</h2>
+                <div class="highlight-line highlight-line-center mb-4"></div>
+                <p class="mt-2 text-lg text-slate-600 max-w-3xl mx-auto">El PFUB busca promover el uso de la bicicleta en todo el país como un <strong style="color: var(--primary-orange);">medio de transporte principal</strong>, seguro e inclusivo.</p>
+            </section>
+            
+            <div class="text-left mb-2">
+                <h2 class="text-3xl font-bold text-slate-900">Los 3 pilares fundamentales</h2>
+                <div class="highlight-line"></div>
+                <p class="text-sm text-slate-400 mt-2 italic">(Pasa el cursor o toca las tarjetas para ver el detalle)</p>
+            </div>
+
+            <!-- Pillars Section (Flip Cards) -->
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                
+                <!-- Pillar 1 -->
+                <div class="flip-card">
+                    <div class="flip-card-inner">
+                        <div class="flip-card-front" style="background-color: #fffbeb;">
+                            <img src="https://img.icons8.com/fluency/96/group.png" alt="Grupo" class="h-20 w-20 mb-4"/>
+                            <h3 class="font-bold text-xl" style="color: var(--primary-blue);">Fomentar el uso</h3>
+                        </div>
+                        <div class="flip-card-back">
+                            <h4 class="font-bold text-lg mb-3 border-b border-white/30 pb-2">Promoción y equidad</h4>
+                            <ul class="text-sm space-y-2 text-white text-left">
+                                <li class="flex"><span class="mr-2">▪</span><span><strong>Promoción</strong> en todo el territorio nacional.</span></li>
+                                <li class="flex"><span class="mr-2">▪</span><span><strong>Enfoque de género</strong> y diferencial.</span></li>
+                                <li class="flex"><span class="mr-2">▪</span><span>Incentivar la <strong>intermodalidad</strong> (Bici + Transporte Público).</span></li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Pillar 2 -->
+                <div class="flip-card">
+                    <div class="flip-card-inner">
+                        <div class="flip-card-front" style="background-color: #fee2e2;">
+                             <img src="https://i.imgur.com/p9AyYLf.jpeg" alt="Industria" class="h-20 w-20 mb-4 rounded-full object-cover" onerror="this.onerror=null; this.src='https://placehold.co/96x96/red/white?text=Industria';"/>
+                            <h3 class="font-bold text-xl" style="color: var(--primary-blue);">Impulsar la industria</h3>
+                        </div>
+                        <div class="flip-card-back">
+                            <h4 class="font-bold text-lg mb-3 border-b border-white/30 pb-2">Industria nacional</h4>
+                            <ul class="text-sm space-y-2 text-white text-left">
+                                <li class="flex"><span class="mr-2">▪</span><span>Fomentar <strong>producción nacional</strong> de partes y repuestos.</span></li>
+                                <li class="flex"><span class="mr-2">▪</span><span>Apoyar el <strong>ensamblaje local</strong> de bicicletas.</span></li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Pillar 3 -->
+                <div class="flip-card">
+                    <div class="flip-card-inner">
+                        <div class="flip-card-front" style="background-color: #ecfdf5;">
+                            <img src="https://i.imgur.com/13o8pgA.jpeg" alt="Seguridad" class="h-20 w-20 mb-4 rounded-full object-cover" onerror="this.onerror=null; this.src='https://placehold.co/96x96/green/white?text=Seguridad';"/>
+                            <h3 class="font-bold text-xl" style="color: var(--primary-blue);">Garantizar la seguridad</h3>
+                        </div>
+                        <div class="flip-card-back">
+                            <h4 class="font-bold text-lg mb-3 border-b border-white/30 pb-2">Normas técnicas</h4>
+                            <ul class="text-sm space-y-2 text-white text-left">
+                                <li class="flex"><span class="mr-2">▪</span><span>Crear <strong>normas técnicas</strong> para cascos y luces.</span></li>
+                                <li class="flex"><span class="mr-2">▪</span><span>Asegurar que los equipos cumplan <strong>estándares de calidad</strong>.</span></li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Call to Actions -->
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mt-4">
+                 <section class="section-card p-6 text-center flex flex-col items-center justify-center h-full">
+                    <h3 class="text-xl font-bold mb-4" style="color: var(--primary-blue);">Beneficios comunitarios</h3>
+                    <p class="text-slate-600 mb-6 text-sm">Descubre cómo el PFUB mejora el ambiente y la economía.</p>
+                    <button id="benefits-button" class="pulse-button inline-block text-white font-bold py-3 px-8 rounded-lg shadow-md transition-colors hover:bg-orange-600 w-full md:w-auto" style="background-color: var(--primary-orange);">
+                        Ver beneficios
+                    </button>
+                </section>
+
+                <section class="section-card p-6 text-center flex flex-col items-center justify-center h-full bg-blue-50 border-blue-200">
+                    <h3 class="text-xl font-bold mb-4" style="color: var(--primary-blue);">Impacto en tu PESV</h3>
+                    <p class="text-slate-600 mb-6 text-sm">¿Cómo integrar el fomento de la bici en tu empresa?</p>
+                    <button id="pesv-button" class="inline-block text-white font-bold py-3 px-8 rounded-lg shadow-md transition-transform hover:scale-105 w-full md:w-auto" style="background-color: var(--primary-blue);">
+                        Consultar impacto
+                    </button>
+                </section>
+            </div>
+        </main>
+
+        <!-- ZONA DE ACCIONES: Documentación y Navegación -->
+        <div class="mt-12 py-8 border-t border-slate-200 text-center bg-white rounded-2xl shadow-sm mx-auto max-w-4xl px-4">
+            <h3 class="text-xl font-bold text-slate-800 mb-6">Documentación y navegación</h3>
+            <div class="flex flex-col sm:flex-row justify-center items-center gap-4">
+                
+                <!-- Botón Consultar Decreto Original -->
+                <a href="https://www.suin-juriscol.gov.co/viewDocument.asp?ruta=Decretos/30054780" target="_blank" rel="noopener noreferrer" class="flex items-center justify-center gap-2 text-white font-bold py-3 px-8 rounded-xl shadow-lg transition-transform hover:scale-105 active:scale-95 w-full sm:w-auto" style="background-color: var(--primary-orange);">
+                    <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 10v6m0 0l-3-3m3 3l3-3m2 8H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
+                    </svg>
+                    Consultar decreto original
+                </a>
+
+                <!-- Botón Volver al Índice -->
+                <a href="index.html" class="flex items-center justify-center gap-2 text-slate-700 font-bold py-3 px-8 rounded-xl border-2 border-slate-200 hover:bg-slate-50 hover:border-slate-300 transition-colors w-full sm:w-auto">
+                    <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6" />
+                    </svg>
+                    Volver al Índice
+                </a>
+
+            </div>
+        </div>
+
+        <!-- Footer Corporativo Estándar -->
+        <footer class="mt-8 text-center text-slate-500 px-4 pb-8">
+            <div class="border-t-2 border-slate-200 pt-8 flex flex-col items-center gap-6">
+                
+                <!-- Bloque de Créditos y Contrato -->
+                <div class="flex flex-col gap-1 items-center max-w-2xl">
+                    <p class="font-extrabold text-lg uppercase tracking-wide mb-1" style="color: var(--primary-orange);">
+                        Agencia Nacional de Seguridad Vial (ANSV)
+                    </p>
+                    <p class="font-semibold text-slate-700 text-sm">
+                        Derechos Reservados
+                    </p>
+                    <p class="text-sm font-medium text-slate-500 mt-1">
+                        Contrato de Prestación de Servicios PA 461 de 2024
+                    </p>
+                </div>
+
+                <!-- Ejecutado por: Institución Centro de Conocimiento Alejandría -->
+                <div class="flex flex-col items-center gap-3 mt-2 p-4 bg-white rounded-xl shadow-sm border border-slate-100">
+                    <span class="text-[10px] uppercase tracking-widest text-slate-400 font-bold">Ejecutado por</span>
+                    <div class="flex flex-col md:flex-row items-center justify-center gap-4">
+                        <img src="https://i.imgur.com/RNJUE3k.png" alt="Logo Institución Centro de Conocimiento Alejandría" class="h-14 w-auto object-contain transition-transform hover:scale-105" />
+                        <span class="text-sm font-bold text-slate-800 border-l-0 md:border-l-2 border-slate-200 pl-0 md:pl-4">Institución Centro de Conocimiento Alejandría</span>
+                    </div>
+                </div>
+
+                <!-- Firma Diseño -->
+                <div class="mt-4">
+                    <p class="text-[10px] text-slate-400 font-medium tracking-[0.3em] opacity-60 hover:opacity-100 transition-opacity">
+                        DISEÑO POR NEO
+                    </p>
+                </div>
+            </div>
+        </footer>
+    </div>
+
+    <!-- Modals (Ventanas Emergentes) -->
+    
+    <!-- Benefits Modal -->
+    <div id="benefits-modal" class="modal fixed inset-0 bg-black bg-opacity-60 flex items-center justify-center p-4 z-50 opacity-0 pointer-events-none">
+        <div class="modal-content bg-white rounded-2xl shadow-2xl w-full max-w-lg mx-auto transform scale-95">
+            <div class="p-6">
+                <div class="flex justify-between items-start">
+                    <h3 class="text-xl font-bold" style="color: var(--primary-orange);">Beneficios clave del PFUB</h3>
+                    <button class="modal-close text-slate-400 hover:text-slate-800 transition-colors text-2xl">&times;</button>
+                </div>
+                <div class="space-y-4 text-sm mt-4">
+                    <div class="flex items-start p-3 bg-green-50 rounded-lg"><img src="https://img.icons8.com/fluency/48/forest.png" class="h-10 w-10 mr-4"/><p class="text-slate-700"><strong class="font-bold">Impacto ambiental:</strong> reduce la huella de carbono y la contaminación auditiva, contribuyendo a ciudades más limpias y saludables.</p></div>
+                    <div class="flex items-start p-3 bg-blue-50 rounded-lg"><img src="https://img.icons8.com/fluency/48/city.png" class="h-10 w-10 mr-4"/><p class="text-slate-700"><strong class="font-bold">Movilidad urbana:</strong> descongestiona el tráfico, reduce los tiempos de viaje en distancias cortas y optimiza el uso del espacio público.</p></div>
+                    <div class="flex items-start p-3 bg-yellow-50 rounded-lg"><img src="https://img.icons8.com/fluency/48/get-cash.png" class="h-10 w-10 mr-4"/><p class="text-slate-700"><strong class="font-bold">Incentivos económicos:</strong> promueve beneficios como tarifas reducidas o pasajes gratuitos en transporte público al combinarlo con el uso de biciparqueaderos.</p></div>
+                </div>
+            </div>
+             <div class="bg-slate-50 px-6 py-3 text-right rounded-b-2xl border-t">
+                <button class="modal-close-btn bg-slate-200 text-slate-800 font-semibold py-2 px-4 rounded-lg hover:bg-slate-300 transition-colors text-sm">Entendido</button>
+            </div>
+        </div>
+    </div>
+    
+    <!-- PESV Modal -->
+     <div id="pesv-modal" class="modal fixed inset-0 bg-black bg-opacity-60 flex items-center justify-center p-4 z-50 opacity-0 pointer-events-none">
+        <div class="modal-content bg-white rounded-2xl shadow-2xl w-full max-w-lg mx-auto transform scale-95">
+            <div class="p-6">
+                <div class="flex justify-between items-start">
+                    <h3 class="text-xl font-bold" style="color: var(--primary-orange);">Impacto en el PESV</h3>
+                    <button class="modal-close text-slate-400 hover:text-slate-800 transition-colors text-2xl">&times;</button>
+                </div>
+                <div class="space-y-4 text-sm mt-4">
+                    <div class="flex items-start p-3 bg-green-50 rounded-lg"><img src="https://i.imgur.com/rOh9bxC.jpeg" class="h-10 w-10 mr-4 rounded object-cover" onerror="this.onerror=null; this.src='https://placehold.co/40x40/green/white?text=Seg';"/> <p class="text-slate-700"><strong class="font-bold">Movilidad segura:</strong> al promover la bici, se incentiva un modo de transporte que, bien gestionado, reduce la exposición al riesgo de siniestros viales motorizados. Las empresas deben incluir la seguridad del ciclista en sus capacitaciones del PESV.</p></div>
+                    <div class="flex items-start p-3 bg-blue-50 rounded-lg"><img src="https://img.icons8.com/fluency/48/security-checked.png" class="h-10 w-10 mr-4" /><p class="text-slate-700"><strong class="font-bold">Estándares de protección:</strong> las nuevas normas técnicas para cascos y equipos definen un estándar claro que las empresas deben adoptar al proveer Elementos de Protección Personal (EPP) a sus colaboradores ciclistas.</p></div>
+                    <div class="flex items-start p-3 bg-yellow-50 rounded-lg"><img src="https://img.icons8.com/fluency/48/collaboration.png" class="h-10 w-10 mr-4" /><p class="text-slate-700"><strong class="font-bold">Cultura de seguridad:</strong> el programa nacional ayuda a crear una cultura de respeto mutuo en las vías, alineándose con el pilar del PESV sobre el comportamiento humano y la protección de actores viales vulnerables.</p></div>
+                </div>
+            </div>
+             <div class="bg-slate-50 px-6 py-3 text-right rounded-b-2xl border-t">
+                <button class="modal-close-btn bg-slate-200 text-slate-800 font-semibold py-2 px-4 rounded-lg hover:bg-slate-300 transition-colors text-sm">Entendido</button>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Floating Action Button (FAB) for Chatbot -->
+    <button id="chat-fab" class="fixed bottom-6 right-6 text-white rounded-full p-4 shadow-lg transition-transform hover:scale-110 z-40" style="background-color: var(--primary-orange);">
+        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22a10 10 0 0 0 10-10c0-5.52-4.48-10-10-10S2 6.48 2 12c0 2.45 1.11 4.7 2.86 6.34.03.03.06.06.09.09l1.72 1.72c.58.58 1.52.58 2.1 0l1.4-1.4c.58-.58.58-1.52 0-2.1l-1.4-1.4c-.58-.58-1.52-.58-2.1 0L5.5 16.51c-1.28-1.3-2-3.07-2-4.93 0-3.87 3.13-7 7-7s7 3.13 7 7-3.13 7-7 7a6.96 6.96 0 0 1-2.92-.68"/><path d="m16 9-2.5 2.5"/><path d="m13.5 11.5 2.5 2.5"/><circle cx="12" cy="12" r="10"/></svg>
+    </button>
+    
+    <!-- Chatbot Window -->
+    <div id="chat-window" class="hidden fixed bottom-24 right-6 w-full max-w-sm bg-white rounded-xl shadow-2xl flex flex-col h-[70vh] max-h-[500px] z-40">
+        <div class="p-4 border-b bg-slate-100 rounded-t-xl">
+            <div class="flex justify-between items-center">
+                <h3 class="text-lg font-bold" style="color:var(--primary-orange)">Asistente Vial-E</h3>
+                <button id="chat-close" class="text-slate-500 hover:text-slate-800 text-2xl">&times;</button>
+            </div>
+            <p class="text-sm text-slate-500">Pregúntame sobre el Decreto 402</p>
+        </div>
+        <div id="chat-messages" class="flex-1 p-4 space-y-4 overflow-y-auto bg-white flex flex-col"></div>
+        <div class="p-4 border-t bg-slate-50">
+            <div class="flex space-x-2">
+                <input type="text" id="chat-input" placeholder="Escribe tu pregunta..." class="w-full border rounded-lg px-3 py-2 focus:outline-none focus:ring-2" style="border-color: var(--border-color); --tw-ring-color: var(--primary-orange);">
+                <button id="chat-send" class="text-white rounded-lg px-4 py-2 font-semibold" style="background-color: var(--primary-orange);">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg>
+                </button>
+            </div>
+        </div>
+    </div>
+
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            // Función para configurar modales
+            const setupModal = (modalId, triggerSelector) => {
+                const modal = document.getElementById(modalId);
+                const trigger = document.getElementById(triggerSelector);
+                
+                if (trigger) {
+                    trigger.addEventListener('click', () => openModal(modal));
+                }
+                
+                modal.querySelectorAll('.modal-close, .modal-close-btn').forEach(btn => {
+                    btn.addEventListener('click', () => closeModal(modal));
+                });
+
+                modal.addEventListener('click', (e) => {
+                    if (e.target === modal) closeModal(modal);
+                });
+            };
+
+            const openModal = (modal) => {
+                modal.classList.remove('opacity-0', 'pointer-events-none');
+                modal.querySelector('.modal-content').classList.remove('scale-95');
+            };
+
+            const closeModal = (modal) => {
+                modal.classList.add('opacity-0', 'pointer-events-none');
+                modal.querySelector('.modal-content').classList.add('scale-95');
+            };
+
+            setupModal('benefits-modal', 'benefits-button');
+            setupModal('pesv-modal', 'pesv-button');
+            
+            // Lógica del Chatbot
+            const chatFab = document.getElementById('chat-fab');
+            const chatWindow = document.getElementById('chat-window');
+            const closeChatBtn = document.getElementById('chat-close');
+            const chatMessages = document.getElementById('chat-messages');
+            const chatInput = document.getElementById('chat-input');
+            const chatSendBtn = document.getElementById('chat-send');
+            
+            chatFab.addEventListener('click', () => chatWindow.classList.remove('hidden'));
+            closeChatBtn.addEventListener('click', () => chatWindow.classList.add('hidden'));
+
+            const addMessage = (text, sender) => {
+                const messageEl = document.createElement('div');
+                messageEl.className = `max-w-xs lg:max-w-sm p-3 rounded-xl ${sender === 'user' ? 'user-message self-end' : 'ai-message self-start'}`;
+                messageEl.textContent = text;
+                
+                const containerEl = document.createElement('div');
+                containerEl.className = `flex ${sender === 'user' ? 'justify-end' : 'justify-start'} w-full`;
+                containerEl.appendChild(messageEl);
+                chatMessages.appendChild(containerEl);
+                
+                chatMessages.scrollTop = chatMessages.scrollHeight;
+            };
+            
+            const getAiResponse = (message) => {
+                const m = message.toLowerCase();
+                if (m.includes('hola') || m.includes('quien eres')) return '¡Hola! Soy Vial-E. Estoy aquí para resolver tus dudas sobre el Decreto 402 y el fomento de la bicicleta.';
+                if (m.includes('empresa') || m.includes('pesv') || m.includes('riesgo')) return 'Para el PESV de una empresa, este decreto es fundamental. Fomentar el uso de la bici entre empleados reduce la accidentalidad en trayectos. Las empresas pueden crear biciparqueaderos seguros, ofrecer incentivos y capacitar sobre las normas técnicas de seguridad para cascos, fortaleciendo su plan de seguridad vial.';
+                if (m.includes('pilares') || m.includes('fundamentales')) return 'El programa tiene 3 pilares: 1) Fomentar el uso masivo e inclusivo de la bici. 2) Impulsar la industria nacional de bicicletas y partes. 3) Garantizar la seguridad del ciclista con normas técnicas claras para equipos de protección.';
+                if (m.includes('beneficios') || m.includes('ventajas')) return 'Los beneficios principales son: la mitigación del impacto ambiental, la mejora de la movilidad en las ciudades y la creación de incentivos económicos para quienes usen la bicicleta de forma intermodal con el transporte público.';
+                if (m.includes('seguridad') || m.includes('casco') || m.includes('normas')) return 'La seguridad es un pilar clave. El decreto impulsará la creación de normas técnicas para asegurar que los elementos de protección, como los cascos, sean de alta calidad y realmente seguros para los ciclistas.';
+                if (m.includes('gracias') || m.includes('ok')) return '¡Con gusto! Fomentar la bici es un trabajo de todos. ¡A rodar seguro!';
+                return 'No entendí bien tu pregunta. Intenta usar palabras clave como "empresa", "PESV", "pilares", "beneficios" o "seguridad" para obtener una respuesta más precisa.';
+            };
+            
+            const handleSendMessage = () => {
+                const userText = chatInput.value.trim();
+                if (!userText) return;
+                
+                addMessage(userText, 'user');
+                chatInput.value = '';
+                
+                const aiText = getAiResponse(userText);
+                setTimeout(() => {
+                      addMessage(aiText, 'ai');
+                }, 500);
+            };
+
+            chatSendBtn.addEventListener('click', handleSendMessage);
+            chatInput.addEventListener('keypress', (e) => {
+                if (e.key === 'Enter') handleSendMessage();
+            });
+
+            setTimeout(() => addMessage('¡Hola! Soy Vial-E. Pregúntame sobre el impacto de esta norma en el PESV y en las empresas.', 'ai'), 500);
+        });
+    </script>
+</body>
+</html>

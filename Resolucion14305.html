@@ -1,0 +1,430 @@
+<!DOCTYPE html>
+<html lang="es-CO">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Infografía: Resolución 14305 de 2024 - Transición al SINST – VIGIA 2</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            /* Palette */
+            --primary-orange: #da723f;
+            --primary-blue: #003189;
+            
+            /* UI Colors */
+            --text-dark: #1e293b;
+            --bg-light: #f8fafc;
+            --bg-orange-light: #FFF9F5;
+            --border-color: #fdeee7;
+        }
+        body {
+            font-family: 'Inter', sans-serif;
+            color: var(--text-dark);
+            background-color: var(--bg-orange-light);
+            scroll-behavior: smooth;
+        }
+        
+        .highlight-line {
+            height: 4px;
+            width: 80px;
+            background-color: var(--primary-blue);
+            margin: 0.5rem 0 0;
+        }
+        .highlight-line-center {
+            margin: 0.5rem auto 0;
+        }
+
+        .section-card {
+            background-color: white;
+            border-radius: 1.5rem;
+            border: 2px solid var(--border-color);
+            box-shadow: 0 10px 15px -3px rgb(0 0 0 / 0.05), 0 4px 6px -4px rgb(0 0 0 / 0.05);
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+        .section-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 20px 25px -5px rgba(218, 114, 63, 0.1), 0 8px 10px -6px rgba(218, 114, 63, 0.1);
+        }
+        
+        /* Timeline Styles */
+        .timeline-item {
+            position: relative;
+            padding-left: 3rem;
+            padding-bottom: 2rem;
+        }
+        .timeline-item:last-child {
+            padding-bottom: 0;
+        }
+        .timeline-item::before {
+            content: '';
+            position: absolute;
+            left: 19px;
+            top: 20px;
+            bottom: -20px;
+            width: 2px;
+            background-color: #e2e8f0;
+        }
+        .timeline-item:last-child::before {
+            display: none;
+        }
+        .timeline-dot {
+            position: absolute;
+            left: 11px;
+            top: 5px;
+            height: 18px;
+            width: 18px;
+            border-radius: 9999px;
+            background-color: white;
+            border: 4px solid var(--primary-blue);
+            z-index: 10;
+        }
+
+        /* Modal Styles */
+        .modal { transition: opacity 0.3s ease, transform 0.3s ease; }
+        .modal .modal-content { 
+            transition: transform 0.3s ease;
+            border: 3px solid var(--primary-orange);
+            box-shadow: 0 10px 25px -5px rgba(218, 114, 63, 0.3);
+        }
+        
+        @keyframes pulse {
+            0% { transform: scale(1); box-shadow: 0 0 0 0 rgba(218, 114, 63, 0.4); }
+            70% { transform: scale(1); box-shadow: 0 0 0 10px rgba(218, 114, 63, 0); }
+            100% { transform: scale(1); box-shadow: 0 0 0 0 rgba(218, 114, 63, 0); }
+        }
+        .pulse-button { animation: pulse 2.5s infinite; }
+        
+        .info-button {
+           display: inline-flex;
+           background-color: #EBF8FF;
+           color: var(--primary-blue);
+           padding: 0.5rem 1rem;
+           border-radius: 9999px;
+           font-weight: 600;
+           font-size: 0.875rem;
+           align-items: center;
+           cursor: pointer;
+           border: 1px solid #BEE3F8;
+           transition: all 0.2s ease-in-out;
+           box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+        }
+        .info-button:hover {
+            background-color: #dbeafe;
+            transform: scale(1.05);
+        }
+        .info-button span {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 20px;
+            height: 20px;
+            border-radius: 50%;
+            background-color: var(--primary-blue);
+            color: white;
+            font-size: 1rem;
+            margin-right: 0.5rem;
+        }
+    </style>
+</head>
+<body class="antialiased">
+
+    <!-- Botón flotante de Índice/Inicio -->
+    <a href="index.html" class="fixed top-4 left-4 z-50 p-3 rounded-xl shadow-xl font-bold transition-all duration-300 hover:scale-[1.03] active:scale-95 text-white flex items-center space-x-1 sm:space-x-2" style="background-color: var(--primary-blue); border: 2px solid white;">
+        <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" viewBox="0 0 20 20" fill="currentColor">
+            <path d="M10.707 2.293a1 1 0 00-1.414 0l-7 7a1 1 0 001.414 1.414L4 10.414V17a1 1 0 001 1h2a1 1 0 001-1v-2a1 1 0 011-1h2a1 1 0 011 1v2a1 1 0 001 1h2a1 1 0 001-1v-6.586l.293.293a1 1 0 001.414-1.414l-7-7z" />
+        </svg>
+        <span class="hidden sm:inline text-sm">Índice</span>
+    </a>
+
+    <!-- Header Section -->
+    <div id="top" class="bg-white shadow-sm">
+        <header class="text-center py-8">
+            <div class="container mx-auto px-4">
+                 <!-- Logo ANSV Estandarizado -->
+                 <img src="https://i.imgur.com/O4SoFPn.png" alt="Logo Seguridad Vial" class="h-32 md:h-36 w-auto object-contain mx-auto mb-4" onerror="this.onerror=null; this.src='https://placehold.co/100x80/003189/ffffff?text=ANSV';"/>
+                
+                <h1 class="text-3xl md:text-4xl font-black tracking-tight" style="color: var(--primary-blue);">
+                    ¡Adiós al SISI/PESV!
+                </h1>
+                <p class="mt-2 text-xl md:text-2xl font-bold text-slate-800">Bienvenido SINST – VIGIA 2</p>
+                <div class="highlight-line highlight-line-center" style="background-color: var(--primary-orange);"></div>
+                <p class="mt-4 text-sm font-semibold text-orange-800 bg-orange-100 rounded-full py-1.5 px-5 inline-block">Resolución 14305 del 23 de diciembre de 2024</p>
+            </div>
+        </header>
+    </div>
+
+    <!-- Main Content Area -->
+    <div class="container mx-auto p-4 sm:p-6 md:p-8 max-w-5xl">
+        <main class="space-y-10 mt-8">
+            
+            <section class="section-card p-6 md:p-8" id="el-gran-cambio">
+                <div class="flex flex-col md:flex-row items-center gap-8">
+                    <div class="flex-shrink-0">
+                        <img src="https://img.icons8.com/fluency/144/synchronize.png" alt="Transición de sistemas" class="h-36 w-36"/>
+                    </div>
+                    <div class="text-center md:text-left flex-1">
+                        <h2 class="text-3xl font-bold text-slate-900">El gran cambio</h2>
+                        <div class="highlight-line"></div>
+                        <p class="mt-4 text-slate-600 text-base">La Superintendencia de Transporte está modernizando sus sistemas. Todos los reportes del PESV ahora se realizarán en la nueva plataforma centralizada <strong style="color:var(--primary-orange);">SINST – VIGIA 2</strong> para un proceso más eficiente y transparente.</p>
+                        <div class="mt-4 p-3 bg-blue-50 border border-blue-200 rounded-lg text-sm">
+                            <p><strong style="color: var(--primary-blue);">¿A quiénes aplica?</strong> A todas las empresas vigiladas por la SuperTransporte: Empresas de transporte de orden nacional y organismos de apoyo al transporte.</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <section class="section-card p-6 md:p-8" id="fechas-clave">
+                <div class="text-left mb-6">
+                    <h2 class="text-3xl font-bold text-slate-900">Fechas clave de la transición</h2>
+                    <div class="highlight-line"></div>
+                </div>
+                
+                <div class="relative mt-4"> 
+                    <div class="timeline-item">
+                        <div class="timeline-dot"></div>
+                        <p class="font-bold text-lg" style="color: var(--primary-blue);">Último día en SISI/PESV</p>
+                        <p class="text-2xl font-black text-slate-700">30 de diciembre de 2024</p>
+                        <p class="text-slate-600 text-sm">Fecha límite para realizar reportes en la plataforma antigua.</p>
+                    </div>
+                    <div class="timeline-item">
+                        <div class="timeline-dot" style="border-color: var(--primary-orange)"></div>
+                        <p class="font-bold text-lg" style="color: var(--primary-blue);">Suspensión temporal</p>
+                        <p class="text-2xl font-black text-slate-700">31 dic 2024 - 8 ene 2025</p>
+                        <p class="text-slate-600 text-sm">No se podrán hacer reportes mientras se migra la información al nuevo sistema.</p>
+                    </div>
+                    <div class="timeline-item">
+                        <div class="timeline-dot" style="border-color: green;"></div>
+                        <p class="font-bold text-lg" style="color: var(--primary-blue);">Inicio en SINST – VIGIA 2</p>
+                        <p class="text-2xl font-black text-slate-700">A partir del 8 de enero de 2025</p>
+                        <p class="text-slate-600 text-sm">Se reanudan los reportes exclusivamente en la nueva plataforma.</p>
+                    </div>
+                </div>
+                 <div class="mt-4 p-4 bg-blue-50 rounded-lg border border-blue-200 text-center text-sm">
+                    <p><strong>¡No te preocupes!</strong> La SuperTransporte migrará la información que ya habías reportado en el SISI/PESV al nuevo sistema.</p>
+                </div>
+            </section>
+            
+            <section class="section-card p-6 md:p-8" id="cambios-en-el-reporte">
+                 <div class="text-left mb-6">
+                    <h2 class="text-3xl font-bold text-slate-900">¿Qué cambia en el reporte del PESV?</h2>
+                    <div class="highlight-line"></div>
+                </div>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-8 items-center">
+                    <div class="text-center">
+                        <img src="https://img.icons8.com/fluency/144/online-support.png" alt="Formulario digital" class="h-36 w-36 mx-auto"/>
+                    </div>
+                    <div>
+                        <p class="mb-4 text-slate-600 text-base">El proceso se mantiene, pero ahora a través del nuevo módulo <strong class="font-semibold" style="color:var(--primary-orange)">"Seguimiento e Implementación del PESV"</strong> dentro del SINST.</p>
+                        <div class="space-y-3">
+                            <div class="p-3 bg-orange-50 rounded-lg border border-orange-200"><strong class="font-semibold text-orange-800">Autogestión:</strong> Las empresas deben preparar y reportar periódicamente su información.</div>
+                            <div class="p-3 bg-orange-50 rounded-lg border border-orange-200"><strong class="font-semibold text-orange-800">Periodicidad:</strong> Los plazos se mantienen según el "Anexo Técnico - Módulo PESV".</div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+             <div class="grid grid-cols-1 lg:grid-cols-2 gap-8 items-stretch">
+                 <section class="section-card p-6 md:p-8 text-center flex flex-col justify-between">
+                      <img src="https://img.icons8.com/fluency/96/agreement.png" alt="Responsabilidad" class="h-20 w-20 mx-auto mb-2"/>
+                      <h2 class="text-2xl font-bold text-slate-900 mb-4">Tu responsabilidad</h2>
+                      <button class="info-button mx-auto pulse-button" id="responsibility-btn"><span>+</span>Ver detalles</button>
+                 </section>
+                <section class="section-card p-6 md:p-8 text-center flex flex-col justify-between">
+                    <img src="https://img.icons8.com/fluency/96/scales.png" alt="Sanciones" class="h-20 w-20 mx-auto mb-2"/>
+                    <h2 class="text-2xl font-bold text-slate-900 mb-4">Sanciones</h2>
+                    <button class="info-button mx-auto pulse-button" id="sanctions-btn"><span>+</span>Ver detalles</button>
+                </section>
+             </div>
+             
+             <section class="section-card p-6 bg-blue-50 border-blue-200" id="operadores-tecnologicos">
+                <div class="flex flex-col md:flex-row items-center">
+                    <div class="mr-0 md:mr-6 mb-4 md:mb-0 flex-shrink-0">
+                        <img src="https://img.icons8.com/fluency/96/administrative-tools.png" alt="Operadores tecnológicos" class="h-24 w-24"/>
+                    </div>
+                    <div class="flex-1 text-center md:text-left">
+                        <h2 class="text-xl font-bold text-blue-900 mb-2">Para operadores tecnológicos</h2>
+                        <p class="text-blue-800 text-sm">
+                            Si utilizas plataformas de terceros o eres un proveedor de software, la resolución exige garantizar la <strong>interoperabilidad</strong> con el sistema SINST a través de <strong>Web Services</strong>.
+                        </p>
+                        <p class="mt-2 text-blue-700 text-xs font-semibold">
+                            <a href="https://www.supertransporte.gov.co/documentos/2025/enero/DelegaturaPU_10/2/Anexo_Tecnico_14305-Modulo_registro_de_vigilados.pdf" target="_blank" rel="noopener noreferrer" class="underline hover:text-blue-900 transition-colors">Revisa el Anexo Técnico</a> para asegurar la correcta transmisión de datos.
+                        </p>
+                    </div>
+                </div>
+             </section>
+        </main>
+
+        <!-- ZONA DE ACCIONES: Documentación y Navegación -->
+        <div class="mt-12 py-8 border-t border-slate-200 text-center bg-white rounded-2xl shadow-sm mx-auto max-w-4xl px-4">
+            <h3 class="text-xl font-bold text-slate-800 mb-6">Documentación y navegación</h3>
+            <div class="flex flex-col sm:flex-row justify-center items-center gap-4">
+                
+                <!-- Botón Consultar Resolución -->
+                <a href="https://www.supertransporte.gov.co/documentos/2025/enero/DelegaturaPU_10/2/14305.pdf" target="_blank" rel="noopener noreferrer" class="flex items-center justify-center gap-2 text-white font-bold py-3 px-8 rounded-xl shadow-lg transition-transform hover:scale-105 active:scale-95 w-full sm:w-auto" style="background-color: var(--primary-orange);">
+                    <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 10v6m0 0l-3-3m3 3l3-3m2 8H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
+                    </svg>
+                    Consultar Resolución
+                </a>
+
+                <!-- Botón Volver al Índice -->
+                <a href="index.html" class="flex items-center justify-center gap-2 text-slate-700 font-bold py-3 px-8 rounded-xl border-2 border-slate-200 hover:bg-slate-50 hover:border-slate-300 transition-colors w-full sm:w-auto">
+                    <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6" />
+                    </svg>
+                    Volver al Índice
+                </a>
+
+            </div>
+        </div>
+
+        <!-- Footer Corporativo Estándar -->
+        <footer class="mt-8 text-center text-slate-500 px-4 pb-8">
+            <div class="border-t-2 border-slate-200 pt-8 flex flex-col items-center gap-6">
+                
+                <!-- Bloque de Créditos y Contrato -->
+                <div class="flex flex-col gap-1 items-center max-w-2xl">
+                    <p class="font-extrabold text-lg uppercase tracking-wide mb-1" style="color: var(--primary-orange);">
+                        Agencia Nacional de Seguridad Vial (ANSV)
+                    </p>
+                    <p class="font-semibold text-slate-700 text-sm">
+                        Derechos Reservados
+                    </p>
+                    <p class="text-sm font-medium text-slate-500 mt-1">
+                        Contrato de Prestación de Servicios PA 461 de 2024
+                    </p>
+                </div>
+
+                <!-- Ejecutado por: Institución Centro de Conocimiento Alejandría -->
+                <div class="flex flex-col items-center gap-3 mt-2 p-4 bg-white rounded-xl shadow-sm border border-slate-100">
+                    <span class="text-[10px] uppercase tracking-widest text-slate-400 font-bold">Ejecutado por</span>
+                    <div class="flex flex-col md:flex-row items-center justify-center gap-4">
+                        <img src="https://i.imgur.com/RNJUE3k.png" alt="Logo Institución Centro de Conocimiento Alejandría" class="h-14 w-auto object-contain transition-transform hover:scale-105" />
+                        <span class="text-sm font-bold text-slate-800 border-l-0 md:border-l-2 border-slate-200 pl-0 md:pl-4">Institución Centro de Conocimiento Alejandría</span>
+                    </div>
+                </div>
+
+                <!-- Firma Diseño -->
+                <div class="mt-4">
+                    <p class="text-[10px] text-slate-400 font-medium tracking-[0.3em] opacity-60 hover:opacity-100 transition-opacity">
+                        DISEÑO POR NEO
+                    </p>
+                </div>
+            </div>
+        </footer>
+    </div>
+
+    <!-- Modals -->
+    <!-- Modal 1: Responsabilidad -->
+    <div id="modal-responsibility" class="modal fixed inset-0 bg-black bg-opacity-60 flex items-center justify-center p-4 z-50 opacity-0 pointer-events-none">
+        <div class="modal-content bg-white rounded-2xl w-full max-w-lg mx-auto transform scale-95">
+            <div class="p-6">
+                <div class="flex justify-between items-start mb-4">
+                    <div class="flex items-center gap-3">
+                        <div class="bg-blue-100 p-2 rounded-full">
+                            <img src="https://img.icons8.com/fluency/48/agreement.png" class="h-8 w-8" alt="Responsabilidad"/>
+                        </div>
+                        <h3 class="text-xl font-bold text-blue-900">Deber de reportar</h3>
+                    </div>
+                    <button class="modal-close text-slate-400 hover:text-slate-800 text-2xl transition-colors">&times;</button>
+                </div>
+                <p class="text-slate-600 mb-4 text-base leading-relaxed">
+                    Es responsabilidad directa de la empresa (o el sujeto obligado) garantizar que la información cargada en el <strong>SINST – VIGIA 2</strong> sea:
+                </p>
+                <div class="space-y-3">
+                    <div class="flex items-start p-3 bg-blue-50 rounded-lg border border-blue-100">
+                        <img src="https://img.icons8.com/fluency/48/checked.png" class="h-6 w-6 mr-3 mt-0.5" alt="Veraz"/>
+                        <p class="text-sm text-slate-700"><strong>Veraz:</strong> Los datos deben corresponder a la realidad operativa.</p>
+                    </div>
+                    <div class="flex items-start p-3 bg-blue-50 rounded-lg border border-blue-100">
+                        <img src="https://img.icons8.com/fluency/48/time.png" class="h-6 w-6 mr-3 mt-0.5" alt="Oportuna"/>
+                        <p class="text-sm text-slate-700"><strong>Oportuna:</strong> Debe cargarse dentro de los plazos estipulados.</p>
+                    </div>
+                    <div class="flex items-start p-3 bg-blue-50 rounded-lg border border-blue-100">
+                        <img src="https://img.icons8.com/fluency/48/full-battery.png" class="h-6 w-6 mr-3 mt-0.5" alt="Completa"/>
+                        <p class="text-sm text-slate-700"><strong>Completa:</strong> No omitir campos obligatorios del PESV.</p>
+                    </div>
+                </div>
+            </div>
+            <div class="bg-slate-50 px-6 py-4 text-right rounded-b-2xl border-t border-slate-100">
+                <button class="modal-close-btn bg-blue-900 text-white font-bold py-2 px-6 rounded-lg hover:bg-blue-800 transition-colors">Entendido</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal 2: Sanciones -->
+    <div id="modal-sanctions" class="modal fixed inset-0 bg-black bg-opacity-60 flex items-center justify-center p-4 z-50 opacity-0 pointer-events-none">
+        <div class="modal-content bg-white rounded-2xl w-full max-w-lg mx-auto transform scale-95">
+            <div class="p-6">
+                <div class="flex justify-between items-start mb-4">
+                    <div class="flex items-center gap-3">
+                        <div class="bg-red-100 p-2 rounded-full">
+                            <img src="https://img.icons8.com/fluency/48/scales.png" class="h-8 w-8" alt="Sanciones"/>
+                        </div>
+                        <h3 class="text-xl font-bold text-red-900">Régimen sancionatorio</h3>
+                    </div>
+                    <button class="modal-close text-slate-400 hover:text-slate-800 text-2xl transition-colors">&times;</button>
+                </div>
+                
+                <p class="text-slate-600 mb-4 text-base leading-relaxed">
+                    El incumplimiento en el reporte de información o el suministro de datos falsos acarrea sanciones administrativas severas.
+                </p>
+                
+                <div class="bg-red-50 border border-red-200 p-4 rounded-xl flex gap-4 items-start">
+                    <img src="https://img.icons8.com/fluency/48/high-priority.png" class="h-8 w-8 flex-shrink-0" alt="Alerta"/>
+                    <div>
+                        <h4 class="text-red-800 font-bold mb-1">Consecuencias legales</h4>
+                        <p class="text-sm text-slate-700 leading-snug">La Superintendencia de Transporte podrá imponer multas y sanciones según lo establecido en el régimen de transporte vigente por obstrucción a la vigilancia o incumplimiento de normas de seguridad vial.</p>
+                    </div>
+                </div>
+            </div>
+            <div class="bg-slate-50 px-6 py-4 text-right rounded-b-2xl border-t border-slate-100">
+                <button class="modal-close-btn bg-orange-600 text-white font-bold py-2 px-6 rounded-lg hover:bg-orange-700 transition-colors">Entendido</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            // Helpers
+            const openModal = (modalId) => {
+                const modal = document.getElementById(modalId);
+                if(modal) {
+                    modal.classList.remove('opacity-0', 'pointer-events-none');
+                    modal.querySelector('.modal-content').classList.remove('scale-95');
+                }
+            };
+
+            const closeModal = (modal) => {
+                modal.classList.add('opacity-0', 'pointer-events-none');
+                modal.querySelector('.modal-content').classList.add('scale-95');
+            };
+
+            // Buttons
+            const btnResponsibility = document.getElementById('responsibility-btn');
+            const btnSanctions = document.getElementById('sanctions-btn');
+
+            // Listeners for opening
+            if(btnResponsibility) {
+                btnResponsibility.addEventListener('click', () => openModal('modal-responsibility'));
+            }
+            if(btnSanctions) {
+                btnSanctions.addEventListener('click', () => openModal('modal-sanctions'));
+            }
+
+            // Close logic
+            document.querySelectorAll('.modal').forEach(modal => {
+                modal.querySelectorAll('.modal-close, .modal-close-btn').forEach(btn => {
+                    btn.addEventListener('click', () => closeModal(modal));
+                });
+                modal.addEventListener('click', (e) => {
+                    if (e.target === modal) closeModal(modal);
+                });
+            });
+        });
+    </script>
+</body>
+</html>

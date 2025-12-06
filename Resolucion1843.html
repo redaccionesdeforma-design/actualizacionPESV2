@@ -1,0 +1,538 @@
+<!DOCTYPE html>
+<html lang="es-CO">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Infografía: Resolución 1843 de 2025 - Exámenes médicos ocupacionales</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            /* Palette */
+            --primary-orange: #da723f;
+            --primary-blue: #003189;
+            
+            /* UI Colors */
+            --text-dark: #1e293b;
+            --bg-light: #f8fafc;
+            --bg-orange-light: #FFF9F5;
+            --border-color: #fdeee7;
+        }
+        body {
+            font-family: 'Inter', sans-serif;
+            color: var(--text-dark);
+            background-color: var(--bg-orange-light);
+            scroll-behavior: smooth;
+        }
+        
+        .highlight-line {
+            height: 4px;
+            width: 80px;
+            background-color: var(--primary-blue);
+            margin: 0.5rem 0 0;
+        }
+        .highlight-line-center {
+            margin: 0.5rem auto 0;
+        }
+
+        .section-card {
+            background-color: white;
+            border-radius: 1.5rem;
+            border: 2px solid var(--border-color);
+            box-shadow: 0 10px 15px -3px rgb(0 0 0 / 0.05), 0 4px 6px -4px rgb(0 0 0 / 0.05);
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+        .section-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 20px 25px -5px rgba(218, 114, 63, 0.1), 0 8px 10px -6px rgba(218, 114, 63, 0.1);
+        }
+
+        /* --- ESTILOS FLIP CARD --- */
+        .flip-card {
+            background-color: transparent;
+            height: 200px;
+            perspective: 1000px;
+            cursor: pointer;
+        }
+
+        .flip-card-inner {
+            position: relative;
+            width: 100%;
+            height: 100%;
+            text-align: center;
+            transition: transform 0.6s;
+            transform-style: preserve-3d;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+            border-radius: 1.5rem;
+        }
+
+        .flip-card:hover .flip-card-inner {
+            transform: rotateY(180deg);
+        }
+        
+        .flip-card.flipped .flip-card-inner {
+             transform: rotateY(180deg);
+        }
+
+        .flip-card-front, .flip-card-back {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            -webkit-backface-visibility: hidden;
+            backface-visibility: hidden;
+            border-radius: 1.5rem;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            padding: 1.5rem;
+        }
+
+        .flip-card-front {
+            background-color: white;
+            color: var(--text-dark);
+            border: 2px solid var(--border-color);
+            position: absolute;
+            z-index: 2;
+        }
+
+        .flip-card-back {
+            background-color: var(--primary-blue);
+            color: white;
+            transform: rotateY(180deg);
+            border: 2px solid var(--primary-blue);
+            text-align: center;
+            z-index: 1;
+        }
+        
+        .flip-card-back p {
+            font-size: 0.95rem;
+            line-height: 1.5;
+        }
+
+        /* Modal & Chat */
+        .modal { transition: opacity 0.3s ease, transform 0.3s ease; }
+        .modal .modal-content { 
+            transition: transform 0.3s ease;
+            border: 3px solid var(--primary-orange);
+            box-shadow: 0 10px 25px -5px rgba(218, 114, 63, 0.3);
+        }
+        
+        @keyframes pulse {
+            0% { transform: scale(1); box-shadow: 0 0 0 0 rgba(218, 114, 63, 0.4); }
+            70% { transform: scale(1); box-shadow: 0 0 0 10px rgba(218, 114, 63, 0); }
+            100% { transform: scale(1); box-shadow: 0 0 0 0 rgba(218, 114, 63, 0); }
+        }
+        .pulse-button { animation: pulse 2.5s infinite; }
+        
+        .info-button {
+           display: inline-flex;
+           background-color: #EBF8FF;
+           color: var(--primary-blue);
+           padding: 0.5rem 1rem;
+           border-radius: 9999px;
+           font-weight: 600;
+           font-size: 0.875rem;
+           align-items: center;
+           cursor: pointer;
+           border: 1px solid #BEE3F8;
+           transition: all 0.2s ease-in-out;
+           box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+        }
+        .info-button:hover {
+            background-color: #dbeafe;
+            transform: scale(1.05);
+        }
+        .info-button span {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 20px;
+            height: 20px;
+            border-radius: 50%;
+            background-color: var(--primary-blue);
+            color: white;
+            font-size: 1rem;
+            margin-right: 0.5rem;
+        }
+    </style>
+</head>
+<body class="antialiased">
+
+    <!-- Botón flotante de Índice/Inicio -->
+    <a href="index.html" class="fixed top-4 left-4 z-50 p-3 rounded-xl shadow-xl font-bold transition-all duration-300 hover:scale-[1.03] active:scale-95 text-white flex items-center space-x-1 sm:space-x-2" style="background-color: var(--primary-blue); border: 2px solid white;">
+        <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" viewBox="0 0 20 20" fill="currentColor">
+            <path d="M10.707 2.293a1 1 0 00-1.414 0l-7 7a1 1 0 001.414 1.414L4 10.414V17a1 1 0 001 1h2a1 1 0 001-1v-2a1 1 0 011-1h2a1 1 0 011 1v2a1 1 0 001 1h2a1 1 0 001-1v-6.586l.293.293a1 1 0 001.414-1.414l-7-7z" />
+        </svg>
+        <span class="hidden sm:inline text-sm">Índice</span>
+    </a>
+
+    <!-- Header Section -->
+    <div id="top" class="bg-white shadow-sm">
+        <header class="text-center py-8">
+            <div class="container mx-auto px-4">
+                 <!-- Logo ANSV Estandarizado -->
+                 <img src="https://i.imgur.com/O4SoFPn.png" alt="Logo Seguridad Vial" class="h-32 md:h-36 w-auto object-contain mx-auto mb-4" onerror="this.onerror=null; this.src='https://placehold.co/100x80/003189/ffffff?text=ANSV';"/>
+                
+                <h1 class="text-3xl md:text-4xl font-black tracking-tight" style="color: var(--primary-blue);">
+                    Un nuevo estándar para tu organización
+                </h1>
+                <p class="mt-2 text-lg md:text-xl font-bold text-slate-800">Práctica de evaluaciones médicas ocupacionales y pruebas de alcohol y SPA</p>
+                <div class="highlight-line highlight-line-center" style="background-color: var(--primary-orange);"></div>
+                <p class="mt-4 text-sm font-semibold text-orange-800 bg-orange-100 rounded-full py-1.5 px-5 inline-block">Resolución 1843 de 2025</p>
+            </div>
+        </header>
+    </div>
+
+    <!-- Main Content Area -->
+    <div class="container mx-auto p-4 sm:p-6 md:p-8 max-w-5xl">
+        <main class="space-y-10 mt-8">
+            
+            <section class="section-card p-6 md:p-8">
+                <div class="flex flex-col md:flex-row items-center gap-8">
+                    <div class="text-center md:text-left flex-1">
+                        <h2 class="text-3xl font-bold text-slate-900">Tolerancia cero al riesgo</h2>
+                        <div class="highlight-line"></div>
+                        <p class="mt-4 text-slate-600 text-base">Se pueden aplicar pruebas a trabajadores en actividades de riesgo para ellos o terceros, siempre que esté <strong class="font-semibold text-orange-600">justificado en el SGSST</strong>.</p>
+                        <div class="mt-4">
+                             <button class="info-button pulse-button" id="justificacion-btn"><span>+</span>¿Cuándo son válidas?</button>
+                        </div>
+                    </div>
+                    <div class="flex-shrink-0">
+                        <img src="https://i.imgur.com/6zcoiRR.png" alt="Prohibido alcohol" class="h-32 w-32" onerror="this.onerror=null; this.src='https://placehold.co/128x128/red/white?text=No+Alcohol';"/>
+                    </div>
+                </div>
+                
+                <!-- Lista de Cargos (Grid) -->
+                <div class="mt-8 border-t pt-6">
+                    <h3 class="font-bold text-center text-lg mb-4" style="color: var(--primary-blue);">Sujetos a pruebas sin autorización previa</h3>
+                    <div class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-4 text-center text-sm">
+                        <div class="p-2"><img src="https://img.icons8.com/fluency/48/truck.png" alt="Conductor" class="h-10 w-10 mx-auto mb-1"/><p>Conductores</p></div>
+                        <div class="p-2 cursor-pointer hover:bg-slate-50 rounded" id="operarios-btn"><img src="https://i.imgur.com/jrVK1gA.png" alt="Operario" class="h-10 w-10 mx-auto mb-1" onerror="this.onerror=null; this.src='https://img.icons8.com/fluency/48/worker-male.png';"/><p class="font-semibold text-blue-600">Pilotos y operarios (+)</p></div>
+                        <div class="p-2"><img src="https://img.icons8.com/fluency/48/gas-mask.png" alt="Sustancias" class="h-10 w-10 mx-auto mb-1"/><p>Manejo sustancias</p></div>
+                        <div class="p-2"><img src="https://img.icons8.com/fluency/48/gun.png" alt="Armas" class="h-10 w-10 mx-auto mb-1"/><p>Portadores armas</p></div>
+                        <div class="p-2"><img src="https://i.imgur.com/xG2HBvU.png" alt="Salud" class="h-10 w-10 mx-auto mb-1" onerror="this.onerror=null; this.src='https://img.icons8.com/fluency/48/doctor-male.png';"/><p>Sector salud</p></div>
+                        <div class="p-2"><img src="https://img.icons8.com/fluency/48/airport.png" alt="Controlador" class="h-10 w-10 mx-auto mb-1"/><p>Control aéreo</p></div>
+                        <div class="p-2 col-span-2 sm:col-span-1"><img src="https://i.imgur.com/7Q6l52i.png" alt="Alto riesgo" class="h-10 w-10 mx-auto mb-1" onerror="this.onerror=null; this.src='https://img.icons8.com/fluency/48/high-priority.png';"/><p>Riesgo IV y V</p></div>
+                    </div>
+                </div>
+
+                <!-- Flip Cards: Objetivo y Positivo -->
+                <div class="mt-8 border-t pt-6 grid md:grid-cols-2 gap-6">
+                      <div class="flip-card">
+                        <div class="flip-card-inner">
+                            <div class="flip-card-front" style="background-color: #eff6ff;">
+                                <img src="https://i.imgur.com/0TdKfvj.png" class="h-16 w-16 mx-auto mb-2" alt="Objetivo" onerror="this.onerror=null; this.src='https://img.icons8.com/fluency/48/target.png';"/>
+                                <h4 class="font-bold text-lg text-blue-900">¿Cuál es el objetivo?</h4>
+                            </div>
+                            <div class="flip-card-back">
+                                <p class="text-base text-white">Su carácter es <strong>preventivo</strong>, buscando evitar accidentes de trabajo y enfermedades laborales, no castigar al trabajador.</p>
+                            </div>
+                        </div>
+                      </div>
+                      <div class="flip-card">
+                        <div class="flip-card-inner">
+                             <div class="flip-card-front" style="background-color: #fff7ed;">
+                                <img src="https://i.imgur.com/HCfh8qM.png" class="h-16 w-16 mx-auto mb-2" alt="Positivo" onerror="this.onerror=null; this.src='https://img.icons8.com/fluency/48/test-tube.png';"/>
+                                <h4 class="font-bold text-lg text-orange-900">¿Y si da positivo?</h4>
+                             </div>
+                             <div class="flip-card-back" style="background-color: var(--primary-orange); border-color: var(--primary-orange);">
+                                <p class="text-base text-white">El empleador debe orientar al trabajador para que inicie un tratamiento vía su EPS. Los resultados son <strong>confidenciales</strong>.</p>
+                             </div>
+                        </div>
+                      </div>
+                </div>
+                 <div class="mt-6 p-4 bg-orange-50 rounded-lg border border-orange-200">
+                    <h4 class="font-bold text-orange-800">Responsabilidad clave del empleador</h4>
+                    <ul class="text-sm text-slate-600 list-disc list-inside mt-2 space-y-1">
+                        <li>Implementar y justificar un programa de prevención de consumo.</li>
+                        <li>Incluir en el SGSST campañas de prevención del alcoholismo y tabaquismo.</li>
+                    </ul>
+                </div>
+            </section>
+
+            <section class="section-card p-6 md:p-8">
+                <div class="text-left mb-6">
+                    <h2 class="text-3xl font-bold text-slate-900">Tipos de exámenes médicos ocupacionales</h2>
+                    <div class="highlight-line"></div>
+                </div>
+                <p class="mb-6 text-slate-600 text-base">Las evaluaciones médicas son clave para garantizar que los trabajadores estén en condiciones de desempeñar sus labores de forma segura.</p>
+                
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-6">
+                    <!-- Flip 1 -->
+                    <div class="flip-card">
+                        <div class="flip-card-inner">
+                            <div class="flip-card-front">
+                                <img src="https://i.imgur.com/1h7ovkB.png" class="h-16 w-16 mx-auto mb-2" alt="Pre-ingreso" onerror="this.onerror=null; this.src='https://img.icons8.com/fluency/48/new-job.png';"/>
+                                <h4 class="font-bold text-lg text-blue-800">Pre-ingreso</h4>
+                            </div>
+                            <div class="flip-card-back">
+                                <p class="text-base text-white">Determina si el trabajador es <strong>apto</strong> para las demandas del cargo antes de contratarlo, basándose en el profesiograma.</p>
+                            </div>
+                        </div>
+                    </div>
+                    <!-- Flip 2 -->
+                    <div class="flip-card">
+                        <div class="flip-card-inner">
+                            <div class="flip-card-front">
+                                <img src="https://img.icons8.com/fluency/96/calendar.png" class="h-16 w-16 mx-auto mb-2" alt="Periódicas"/>
+                                <h4 class="font-bold text-lg text-blue-800">Periódicas</h4>
+                            </div>
+                            <div class="flip-card-back">
+                                <p class="text-base text-white">Monitorean la salud del trabajador según los <strong>riesgos</strong> a los que está expuesto para detectar enfermedades a tiempo.</p>
+                            </div>
+                        </div>
+                    </div>
+                    <!-- Flip 3 -->
+                    <div class="flip-card">
+                        <div class="flip-card-inner">
+                            <div class="flip-card-front">
+                                <img src="https://i.imgur.com/p24cxsK.png" class="h-16 w-16 mx-auto mb-2" alt="Post-incapacidad" onerror="this.onerror=null; this.src='https://img.icons8.com/fluency/48/hospital-bed.png';"/>
+                                <h4 class="font-bold text-lg text-blue-800">Post-incapacidad</h4>
+                            </div>
+                            <div class="flip-card-back">
+                                <p class="text-base text-white"><strong>Obligatoria</strong> después de incapacidades de <strong>30 días o más</strong> para asegurar un retorno seguro y sin riesgos.</p>
+                            </div>
+                        </div>
+                    </div>
+                    <!-- Flip 4 -->
+                    <div class="flip-card">
+                        <div class="flip-card-inner">
+                            <div class="flip-card-front">
+                                <img src="https://img.icons8.com/fluency/96/return.png" class="h-16 w-16 mx-auto mb-2" alt="Retorno"/>
+                                <h4 class="font-bold text-lg text-blue-800">Por retorno laboral</h4>
+                            </div>
+                            <div class="flip-card-back">
+                                <p class="text-base text-white">Se realiza si el trabajador estuvo ausente por <strong>más de 90 días</strong> por causas no médicas (licencias, permisos, etc.).</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+             <div class="grid grid-cols-1 lg:grid-cols-2 gap-8 items-stretch">
+                 <section class="section-card p-6 md:p-8 text-center flex flex-col justify-between">
+                      <img src="https://i.imgur.com/EDfE1Eb.png" alt="Empleador" class="h-20 w-20 mx-auto mb-2" onerror="this.onerror=null; this.src='https://img.icons8.com/fluency/96/manager.png';"/>
+                      <h2 class="text-2xl font-bold text-slate-900 mb-4">Responsabilidades del empleador</h2>
+                      <button class="info-button mx-auto pulse-button" id="employer-resp-btn"><span>+</span>Ver detalles</button>
+                 </section>
+                <section class="section-card p-6 md:p-8 text-center flex flex-col justify-between">
+                    <img src="https://i.imgur.com/nkJizDR.png" alt="Trabajador" class="h-20 w-20 mx-auto mb-2" onerror="this.onerror=null; this.src='https://img.icons8.com/fluency/96/worker.png';"/>
+                    <h2 class="text-2xl font-bold text-slate-900 mb-4">Responsabilidades del trabajador</h2>
+                    <button class="info-button mx-auto pulse-button" id="worker-resp-btn"><span>+</span>Ver detalles</button>
+                </section>
+             </div>
+             
+             <section class="section-card p-6 md:p-8">
+                <div class="text-left mb-6">
+                    <h2 class="text-3xl font-bold text-slate-900">¿Quiénes pueden realizar las pruebas?</h2>
+                    <div class="highlight-line"></div>
+                </div>
+                 <p class="mt-4 text-slate-600 text-base">La toma de pruebas de alcoholemia y sustancias psicoactivas debe ser realizada por personal de salud con <strong class="font-semibold">Licencia de SST vigente</strong>.</p>
+                 <div class="text-center mt-6 flex flex-wrap justify-center gap-4">
+                      <button class="info-button" id="personal-btn"><span>+</span>Personal autorizado</button>
+                      <button class="info-button" id="calidad-btn"><span>+</span>Requisitos de calidad</button>
+                      <button class="info-button" id="custodia-btn"><span>+</span>Custodia y reserva</button>
+                 </div>
+            </section>
+        </main>
+
+        <!-- ZONA DE ACCIONES: Documentación y Navegación -->
+        <div class="mt-12 py-8 border-t border-slate-200 text-center bg-white rounded-2xl shadow-sm mx-auto max-w-4xl px-4">
+            <h3 class="text-xl font-bold text-slate-800 mb-6">Documentación y navegación</h3>
+            <div class="flex flex-col sm:flex-row justify-center items-center gap-4">
+                
+                <!-- Botón Consultar Resolución -->
+                <a href="https://www.suin-juriscol.gov.co/viewDocument.asp?ruta=Resolucion/30054873" target="_blank" rel="noopener noreferrer" class="flex items-center justify-center gap-2 text-white font-bold py-3 px-8 rounded-xl shadow-lg transition-transform hover:scale-105 active:scale-95 w-full sm:w-auto" style="background-color: var(--primary-orange);">
+                    <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 10v6m0 0l-3-3m3 3l3-3m2 8H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
+                    </svg>
+                    Consultar Resolución
+                </a>
+
+                <!-- Botón Volver al Índice -->
+                <a href="index.html" class="flex items-center justify-center gap-2 text-slate-700 font-bold py-3 px-8 rounded-xl border-2 border-slate-200 hover:bg-slate-50 hover:border-slate-300 transition-colors w-full sm:w-auto">
+                    <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6" />
+                    </svg>
+                    Volver al Índice
+                </a>
+
+            </div>
+        </div>
+
+        <!-- Footer Corporativo Estándar -->
+        <footer class="mt-8 text-center text-slate-500 px-4 pb-8">
+            <div class="border-t-2 border-slate-200 pt-8 flex flex-col items-center gap-6">
+                
+                <!-- Bloque de Créditos y Contrato -->
+                <div class="flex flex-col gap-1 items-center max-w-2xl">
+                    <p class="font-extrabold text-lg uppercase tracking-wide mb-1" style="color: var(--primary-orange);">
+                        Agencia Nacional de Seguridad Vial (ANSV)
+                    </p>
+                    <p class="font-semibold text-slate-700 text-sm">
+                        Derechos Reservados
+                    </p>
+                    <p class="text-sm font-medium text-slate-500 mt-1">
+                        Contrato de Prestación de Servicios PA 461 de 2024
+                    </p>
+                </div>
+
+                <!-- Ejecutado por: Institución Centro de Conocimiento Alejandría -->
+                <div class="flex flex-col items-center gap-3 mt-2 p-4 bg-white rounded-xl shadow-sm border border-slate-100">
+                    <span class="text-[10px] uppercase tracking-widest text-slate-400 font-bold">Ejecutado por</span>
+                    <div class="flex flex-col md:flex-row items-center justify-center gap-4">
+                        <img src="https://i.imgur.com/RNJUE3k.png" alt="Logo Institución Centro de Conocimiento Alejandría" class="h-14 w-auto object-contain transition-transform hover:scale-105" />
+                        <span class="text-sm font-bold text-slate-800 border-l-0 md:border-l-2 border-slate-200 pl-0 md:pl-4">Institución Centro de Conocimiento Alejandría</span>
+                    </div>
+                </div>
+
+                <!-- Firma Diseño -->
+                <div class="mt-4">
+                    <p class="text-[10px] text-slate-400 font-medium tracking-[0.3em] opacity-60 hover:opacity-100 transition-opacity">
+                        DISEÑO POR NEO
+                    </p>
+                </div>
+            </div>
+        </footer>
+    </div>
+    
+    <!-- Modal -->
+    <div id="info-modal" class="modal fixed inset-0 bg-black bg-opacity-60 flex items-center justify-center p-4 z-50 opacity-0 pointer-events-none">
+        <div class="modal-content bg-white rounded-2xl w-full max-w-lg mx-auto transform scale-95">
+            <div class="p-6">
+                <div class="flex justify-between items-start">
+                    <h3 id="info-modal-title" class="text-xl font-bold" style="color: var(--primary-blue);"></h3>
+                    <button class="modal-close text-slate-400 hover:text-slate-800 transition-colors text-2xl">&times;</button>
+                </div>
+                <div id="info-modal-text" class="text-slate-700 text-base mt-4 space-y-2"></div>
+            </div>
+             <div class="bg-slate-50 px-6 py-4 text-right rounded-b-2xl border-t border-slate-100">
+                <button class="modal-close-btn bg-slate-200 text-slate-700 font-bold py-2 px-6 rounded-lg hover:bg-slate-300 transition-colors">Entendido</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const flipCards = document.querySelectorAll('.flip-card');
+            flipCards.forEach(card => {
+                card.addEventListener('click', () => card.classList.toggle('flipped'));
+            });
+
+            const modalData = {
+                'justificacion-btn': {
+                    title: 'Justificación y objetivo de las pruebas',
+                    content: `<div class="p-4 bg-blue-50 rounded-lg border border-blue-200 flex items-start text-base">
+                                <img src="https://img.icons8.com/fluency/48/task-completed.png" class="h-12 w-12 mr-4 flex-shrink-0"/>
+                                <p>Las pruebas de alcoholemia y sustancias psicoactivas son <strong>PREVENTIVAS</strong>, no punitivas. Su objetivo es evitar accidentes y enfermedades laborales. Para ser válidas, deben estar implementadas y justificadas técnicamente dentro del SGSST de la empresa.</p>
+                              </div>`
+                },
+                'operarios-btn': {
+                    title: '¿Qué se entiende por "maquinistas y operarios"?',
+                    content: `<div class="space-y-3 text-base">
+                                <div class="flex items-start p-3 bg-blue-50 rounded-lg border border-blue-200">
+                                    <img src="https://img.icons8.com/fluency/48/container-truck.png" class="h-10 w-10 mr-4 flex-shrink-0"/>
+                                    <div>
+                                        <strong class="font-semibold text-blue-800">Maquinistas:</strong>
+                                        <p>Personas que operan maquinaria especializada como trenes, grúas, equipos de construcción, etc.</p>
+                                    </div>
+                                </div>
+                                <div class="flex items-start p-3 bg-green-50 rounded-lg border border-green-200">
+                                    <img src="https://i.imgur.com/VoK677b.png" class="h-10 w-10 mr-4 flex-shrink-0" onerror="this.onerror=null; this.src='https://img.icons8.com/fluency/48/worker-male.png';"/>
+                                    <div>
+                                        <strong class="font-semibold text-green-800">Operarios:</strong>
+                                        <p>Personas que manejan o supervisan máquinas en industrias, ensamblaje, montajes, entre otros.</p>
+                                    </div>
+                                </div>
+                                <p class="mt-4 text-sm text-slate-500 italic">La inclusión de un cargo específico debe estar justificada técnicamente en el SGSST de cada empresa.</p>
+                            </div>`
+                },
+                 'employer-resp-btn': {
+                    title: 'Responsabilidades del empleador',
+                    content: `<ul class="list-none space-y-3 text-base">
+                                <li class="flex items-start p-3 bg-orange-50 rounded-lg border border-orange-200"><span class="mr-3 text-2xl font-bold text-orange-400">1</span><div><strong class="font-semibold" style="color:var(--primary-orange)">Asumir costos:</strong> Pagar el 100% de las evaluaciones médicas.</div></li>
+                                <li class="flex items-start p-3 bg-orange-50 rounded-lg border border-orange-200"><span class="mr-3 text-2xl font-bold text-orange-400">2</span><div><strong class="font-semibold" style="color:var(--primary-orange)">Definir perfiles:</strong> Entregar al médico un perfil detallado del cargo y sus riesgos.</div></li>
+                                <li class="flex items-start p-3 bg-orange-50 rounded-lg border border-orange-200"><span class="mr-3 text-2xl font-bold text-orange-400">3</span><div><strong class="font-semibold" style="color:var(--primary-orange)">Implementar recomendaciones:</strong> Adaptar el puesto de trabajo en un plazo de 20 días.</div></li>
+                             </ul>`
+                },
+                'worker-resp-btn': {
+                    title: 'Responsabilidades del trabajador',
+                    content: `<ul class="list-none space-y-3 text-base">
+                                <li class="flex items-start p-3 bg-blue-50 rounded-lg border border-blue-200"><span class="text-blue-500 mr-3 mt-1 font-bold">✓</span><div><strong class="font-semibold" style="color: var(--primary-blue)">Información veraz:</strong> Informar de manera completa sobre tu estado de salud.</div></li>
+                                <li class="flex items-start p-3 bg-blue-50 rounded-lg border border-blue-200"><span class="text-blue-500 mr-3 mt-1 font-bold">✓</span><div><strong class="font-semibold" style="color: var(--primary-blue)">Asistir a exámenes:</strong> Es tu deber acudir a las evaluaciones programadas.</div></li>
+                                <li class="flex items-start p-3 bg-blue-50 rounded-lg border border-blue-200"><span class="text-blue-500 mr-3 mt-1 font-bold">✓</span><div><strong class="font-semibold" style="color: var(--primary-blue)">Acatar recomendaciones:</strong> Cumplir las restricciones para cuidar tu salud y la de otros.</div></li>
+                             </ul>`
+                },
+                'personal-btn': {
+                    title: 'Personal calificado y autorizado',
+                    content: `<p class="text-base mb-3">La toma de pruebas debe ser realizada por personal de salud con Licencia de SST vigente. Esto incluye, entre otros:</p>
+                             <div class="space-y-2 text-sm font-medium text-slate-700">
+                                <div class="flex items-center p-2 bg-blue-50 rounded border border-blue-100"><span class="mr-2">👨‍⚕️</span>Médicos</div>
+                                <div class="flex items-center p-2 bg-green-50 rounded border border-green-100"><span class="mr-2">👩‍⚕️</span>Enfermeros(as) y auxiliares</div>
+                                <div class="flex items-center p-2 bg-yellow-50 rounded border border-yellow-100"><span class="mr-2">🔬</span>Bacteriólogos</div>
+                                <div class="flex items-center p-2 bg-purple-50 rounded border border-purple-100"><span class="mr-2">🧪</span>Técnicos de laboratorio</div>
+                             </div>`
+                },
+                'calidad-btn': {
+                    title: 'Garantizando la validez',
+                    content: `<div class="space-y-3 text-base">
+                                <div class="flex items-start p-3 bg-green-50 rounded-lg border border-green-200">
+                                    <img src="https://img.icons8.com/fluency/48/maintenance.png" class="h-10 w-10 mr-4 flex-shrink-0"/>
+                                    <p><strong>Aseguramiento de la calidad:</strong> Es obligatorio contar con un sistema que incluya calibración de equipos y capacitación del personal.</p>
+                                </div>
+                                <div class="flex items-start p-3 bg-blue-50 rounded-lg border border-blue-200">
+                                    <img src="https://img.icons8.com/fluency/48/document.png" class="h-10 w-10 mr-4 flex-shrink-0"/>
+                                    <p><strong>Referencias técnicas:</strong> Se pueden usar como referencia las normas del Instituto de Medicina Legal.</p>
+                                </div>
+                             </div>`
+                },
+                'custodia-btn': {
+                    title: 'Custodia y reserva de resultados',
+                    content: `<div class="p-4 bg-yellow-50 rounded-lg border border-yellow-200 flex items-start text-base">
+                                <img src="https://img.icons8.com/fluency/48/privacy.png" class="h-12 w-12 mr-4 flex-shrink-0"/>
+                                <p>La custodia de los resultados y la historia clínica estará a cargo del <strong>médico</strong> o de la <strong>IPS prestadora del servicio</strong>, quienes deben contar con Licencia de SST vigente para garantizar la confidencialidad.</p>
+                              </div>`
+                }
+            };
+
+            const modal = document.getElementById('info-modal');
+            const modalTitle = document.getElementById('info-modal-title');
+            const modalText = document.getElementById('info-modal-text');
+
+            document.querySelectorAll('.info-button, #operarios-btn').forEach(button => {
+                button.addEventListener('click', () => {
+                    const data = modalData[button.id];
+                    if (data) {
+                        modalTitle.textContent = data.title;
+                        modalText.innerHTML = data.content;
+                        openModal(modal);
+                    }
+                });
+            });
+
+            const openModal = (modal) => {
+                modal.classList.remove('opacity-0', 'pointer-events-none');
+                modal.querySelector('.modal-content').classList.remove('scale-95');
+            };
+
+            const closeModal = (modal) => {
+                modal.classList.add('opacity-0', 'pointer-events-none');
+                modal.querySelector('.modal-content').classList.add('scale-95');
+            };
+
+            modal.querySelectorAll('.modal-close, .modal-close-btn').forEach(btn => {
+                btn.addEventListener('click', () => closeModal(modal));
+            });
+
+            modal.addEventListener('click', (e) => {
+                if (e.target === modal) closeModal(modal);
+            });
+        });
+    </script>
+</body>
+</html>
